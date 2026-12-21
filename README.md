@@ -11,6 +11,14 @@ pnpm dev        # mostra també l'adreça de la xarxa local, per obrir-lo des de
 
 Cal connexió: els fragments de 30 segons venen directament d'iTunes. La partida es desa al dispositiu.
 
+## Desplegament
+
+És a https://carab-kappa.vercel.app, protegit amb Vercel Authentication: cal entrar amb un compte que tingui accés al projecte. No es desplega sol en fer push; per publicar canvis:
+
+```sh
+vercel deploy --prod
+```
+
 ## Canviar cançons
 
 La llista és a `data/songs.txt`, amb una cançó per línia:
