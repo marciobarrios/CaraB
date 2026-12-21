@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { Avatar, Cover, Icon, Pick } from './art'
+import { Arm, Avatar, Cover, Icon, Label, Pick } from './art'
 import { type Action, BUY_COST, type Game, MAX_PICKS, challengers } from './game'
 import type { Text } from './i18n'
 import { song } from './songs'
@@ -14,6 +14,7 @@ export function Table({ game, send, t, onLeave }: Props) {
   const [rival, setRival] = useState<number | null>(null)
   const leave = useRef<HTMLDialogElement>(null)
   const shelf = useRef<HTMLOListElement>(null)
+  const scores = useRef<HTMLUListElement>(null)
   const { drag, hover, handlers } = useSleeveDrag(shelf, phase === 'listen', (s) => send({ type: 'place', slot: s }))
   const available = challengers(game)
   const track = song(current)
@@ -24,6 +25,10 @@ export function Table({ game, send, t, onLeave }: Props) {
   useEffect(() => {
     shelf.current?.querySelector('[data-focus]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
   }, [slot, phase])
+
+  useEffect(() => {
+    scores.current?.querySelector('[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
+  }, [turn])
 
   const choose = (s: number) => {
     if (phase === 'listen') send({ type: 'place', slot: s })
@@ -37,7 +42,7 @@ export function Table({ game, send, t, onLeave }: Props) {
   return (
     <main className={`table phase-${phase}`}>
       <header className="bar">
-        <ul className="scores">
+        <ul className="scores" ref={scores}>
           {players.map((p, i) => (
             <li key={i} aria-current={i === turn || undefined}>
               <Avatar name={p.name} look={p.look} size={48} />
@@ -69,7 +74,7 @@ export function Table({ game, send, t, onLeave }: Props) {
             </div>
           </div>
         ) : phase === 'contest' ? (
-          <div className="panel">
+          <div className="panel" key="contest">
             <h1>{t.contestTitle}</h1>
             <p>{rival === null ? t.contestHelp : t.contestPick(players[rival].name)}</p>
             <div className="callers">
@@ -83,7 +88,7 @@ export function Table({ game, send, t, onLeave }: Props) {
             <button type="button" className="key key-main" onClick={() => send({ type: 'reveal' })}>{t.flip}</button>
           </div>
         ) : (
-          <div className="panel">
+          <div className="panel" key={current}>
             <h1>{t.turn(me.name)}</h1>
             <p>{audio.failed ? t.audioError : slot === null ? t.listen : t.placed}</p>
             <div className="hand">
@@ -103,7 +108,7 @@ export function Table({ game, send, t, onLeave }: Props) {
         {[...me.line, null].map((id, i) => (
           <Fragment key={id ?? 'end'}>
             {phase !== 'reveal' && (
-              <li className="gap" data-slot={i} data-focus={(phase === 'listen' && slot === i) || undefined}>
+              <li className="gap" data-slot={i} data-focus={slot === i || undefined}>
                 {taken(i) ? (
                   <Claim blank={slot === i} by={slot === i ? me : players[rivals.find((r) => r.slot === i)!.player]} />
                 ) : (
@@ -140,18 +145,45 @@ function Claim({ by, blank }: { by: { name: string; look: number }; blank: boole
 
 /** Plat, disc i braç. El braç avança cap al centre a mesura que passa la cançó. */
 function Deck({ playing, progress, toggle, failed, t }: ReturnType<typeof useAudio> & { t: Text }) {
-  const down = playing || progress > 0
+  const vinyl = useRef<HTMLDivElement>(null)
+  useMotor(vinyl, playing)
   return (
     <div className="deck">
-      <button type="button" className={playing ? 'platter spin' : 'platter'} onClick={toggle} disabled={failed} aria-label={playing ? t.pause : t.play}>
-        <div className="grooves" /><span className="label">B</span>
+      <button type="button" className="platter" onClick={toggle} disabled={failed} aria-label={playing ? t.pause : t.play}>
+        <div className="vinyl" ref={vinyl}><div className="grooves" /><Label /></div>
+        <span className="sheen" /><span className="spindle" />
       </button>
-      <svg className="arm" viewBox="0 0 60 200" aria-hidden="true" style={{ rotate: `${down ? 17 + progress * 15 : 0}deg` }}>
-        <circle cx="30" cy="28" r="22" /><path d="M30 28v118l-9 26" /><path className="head" d="m12 166 16 6-8 24-16-6z" />
-      </svg>
-      <button type="button" className="key key-play" onClick={toggle} disabled={failed} aria-label={playing ? t.pause : t.play}><Icon name={playing ? 'pause' : 'play'} /></button>
+      <Arm down={playing || progress > 0} progress={progress} />
+      <span className={playing ? 'lamp lit' : 'lamp'} />
+      <button type="button" className={playing ? 'key key-play latched' : 'key key-play'} onClick={toggle} disabled={failed} aria-label={playing ? t.pause : t.play}><Icon name={playing ? 'pause' : 'play'} /></button>
     </div>
   )
+}
+
+/** Motor del plat: agafa velocitat i frena a poc a poc, com un de debò. */
+function useMotor(ref: React.RefObject<HTMLElement | null>, on: boolean) {
+  const motor = useRef<Animation>(null)
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const spin = ref.current!.animate({ rotate: ['0turn', '1turn'] }, { duration: 1800, iterations: Infinity })
+    spin.playbackRate = 0
+    motor.current = spin
+    return () => { spin.cancel(); motor.current = null }
+  }, [ref])
+  useEffect(() => {
+    const spin = motor.current
+    if (!spin) return
+    const from = spin.playbackRate
+    const to = on ? 1 : 0
+    if (from === to) return
+    const start = performance.now()
+    let frame = requestAnimationFrame(function tick(now) {
+      const k = Math.min(1, Math.max(0, now - start) / 900)
+      spin.playbackRate = from + (to - from) * (1 - (1 - k) ** 2)
+      if (k < 1) frame = requestAnimationFrame(tick)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [on])
 }
 
 /** Arrossegar la funda: troba el forat més proper i desplaça el prestatge en tocar les vores. */

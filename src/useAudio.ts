@@ -21,7 +21,8 @@ export function useAudio(id: number) {
     const on = {
       play: () => setPlaying(true),
       pause: () => setPlaying(false),
-      ended: () => setPlaying(false),
+      // En acabar, el braç torna al seu lloc.
+      ended: () => { setPlaying(false); setProgress(0) },
       timeupdate: () => setProgress(audio.duration ? audio.currentTime / audio.duration : 0),
       error: async () => {
         if (retried) return setFailed(true)
