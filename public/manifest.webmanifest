@@ -1,0 +1,2 @@
+{ "name": "Cara B", "short_name": "Cara B", "start_url": "/", "display": "fullscreen", "background_color": "#ffb3cf", "theme_color": "#ffb3cf",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }, { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }] }

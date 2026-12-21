@@ -1,0 +1,310 @@
+# tema | artista | títol | any de la primera publicació
+temazos|Blondie|Call Me|1980
+temazos|Queen|Another One Bites the Dust|1980
+temazos|Soft Cell|Tainted Love|1981
+temazos|Michael Jackson|Billie Jean|1982
+temazos|Eurythmics|Sweet Dreams (Are Made of This)|1983
+temazos|Cyndi Lauper|Girls Just Want to Have Fun|1983
+temazos|Madonna|Like a Virgin|1984
+temazos|Wham!|Wake Me Up Before You Go-Go|1984
+temazos|a-ha|Take On Me|1985
+temazos|Bon Jovi|Livin' on a Prayer|1986
+temazos|Europe|The Final Countdown|1986
+temazos|Rick Astley|Never Gonna Give You Up|1987
+temazos|Whitney Houston|I Wanna Dance with Somebody|1987
+temazos|Guns N' Roses|Sweet Child O' Mine|1987
+temazos|Bobby McFerrin|Don't Worry Be Happy|1988
+temazos|Madonna|Like a Prayer|1989
+temazos|Depeche Mode|Enjoy the Silence|1990
+temazos|Nirvana|Smells Like Teen Spirit|1991
+temazos|R.E.M.|Losing My Religion|1991
+temazos|Snap!|Rhythm Is a Dancer|1992
+temazos|4 Non Blondes|What's Up?|1992
+temazos|Haddaway|What Is Love|1993
+temazos|The Cranberries|Zombie|1994
+temazos|Oasis|Wonderwall|1995
+temazos|Coolio|Gangsta's Paradise|1995
+temazos|Spice Girls|Wannabe|1996
+temazos|Backstreet Boys|Everybody (Backstreet's Back)|1997
+temazos|Aqua|Barbie Girl|1997
+temazos|Cher|Believe|1998
+temazos|Britney Spears|...Baby One More Time|1998
+temazos|Eiffel 65|Blue (Da Ba Dee)|1998
+temazos|Lou Bega|Mambo No. 5|1999
+temazos|Red Hot Chili Peppers|Californication|1999
+temazos|Coldplay|Yellow|2000
+temazos|Kylie Minogue|Can't Get You Out of My Head|2001
+temazos|Shakira|Whenever, Wherever|2001
+temazos|Beyoncé|Crazy in Love|2003
+temazos|OutKast|Hey Ya!|2003
+temazos|The White Stripes|Seven Nation Army|2003
+temazos|The Killers|Mr. Brightside|2003
+temazos|Gorillaz|Feel Good Inc.|2005
+temazos|Amy Winehouse|Rehab|2006
+temazos|Rihanna|Umbrella|2007
+temazos|Coldplay|Viva la Vida|2008
+temazos|Lady Gaga|Poker Face|2008
+temazos|The Black Eyed Peas|I Gotta Feeling|2009
+temazos|Adele|Rolling in the Deep|2010
+temazos|Carly Rae Jepsen|Call Me Maybe|2011
+temazos|PSY|Gangnam Style|2012
+temazos|Daft Punk|Get Lucky|2013
+temazos|Avicii|Wake Me Up|2013
+temazos|Pharrell Williams|Happy|2013
+temazos|Mark Ronson|Uptown Funk|2014
+temazos|Ed Sheeran|Shape of You|2017
+temazos|Luis Fonsi|Despacito|2017
+temazos|Måneskin|Beggin'|2017
+temazos|Billie Eilish|bad guy|2019
+temazos|The Weeknd|Blinding Lights|2019
+temazos|Tones and I|Dance Monkey|2019
+temazos|Dua Lipa|Levitating|2020
+temazos|Harry Styles|As It Was|2022
+temazos|Miley Cyrus|Flowers|2023
+temazos|Sabrina Carpenter|Espresso|2024
+temazos|Billie Eilish|BIRDS OF A FEATHER|2024
+temazos|ROSÉ|APT.|2024
+temazos|Lady Gaga|Die With A Smile|2024
+temazos|Chappell Roan|Good Luck, Babe!|2024
+temazos|Alex Warren|Ordinary|2025
+temazos|HUNTR/X|Golden|2025
+catala|Raimon|Al vent|1963
+catala|Lluís Llach|L'estaca|1968
+catala|Joan Manuel Serrat|Paraules d'amor|1968
+catala|Joan Manuel Serrat|Cançó de matinada|1966
+catala|Maria del Mar Bonet|Què volen aquesta gent?|1968
+catala|Pau Riba|Noia de porcellana|1969
+catala|Jaume Sisa|Qualsevol nit pot sortir el sol|1975
+catala|Al Tall|Tio Canya|1976
+catala|Sopa de Cabra|L'Empordà|1989
+catala|Sopa de Cabra|El boig de la ciutat|1990
+catala|Sopa de Cabra|Camins|1991
+catala|Sau|Boig per tu|1990
+catala|Sau|El tren de mitjanit|1991
+catala|Lax'n'Busto|Miami Beach|1991
+catala|Lax'n'Busto|Llença't|2000
+catala|Els Pets|Bon dia|1997
+catala|Els Pets|S'ha acabat|1991
+catala|Els Pets|Una estona de cel|2001
+catala|Antònia Font|Alegria|2002
+catala|Antònia Font|Wa yeah!|2004
+catala|Antònia Font|Batiscafo Katiuscas|2006
+catala|Obrint Pas|La flama|2004
+catala|Gossos|Corren|2007
+catala|Manel|Al mar!|2008
+catala|Manel|Benvolgut|2011
+catala|Manel|Boomerang|2011
+catala|Manel|Teresa Rampell|2013
+catala|Els Amics de les Arts|Jean-Luc|2009
+catala|Els Amics de les Arts|L'home que treballa fent de gos|2009
+catala|Els Amics de les Arts|Louisiana o els camps de cotó|2012
+catala|La Gossa Sorda|Camals mullats|2006
+catala|Els Catarres|Jenifer|2011
+catala|Els Catarres|Vull estar amb tu|2013
+catala|Els Catarres|Invencibles|2015
+catala|Blaumut|Pa amb oli i sal|2012
+catala|Joan Dausà|Jo mai mai|2012
+catala|Txarango|Músic de carrer|2012
+catala|Txarango|Compta amb mi|2014
+catala|Txarango|Una lluna a l'aigua|2017
+catala|Zoo|Estiu|2014
+catala|Doctor Prats|Aham Sigah|2016
+catala|Doctor Prats|Caminem lluny|2018
+catala|Buhos|Volcans|2017
+catala|Buhos|Barcelona s'il·lumina|2016
+catala|Oques Grasses|Sta guai|2018
+catala|Oques Grasses|La gent que estimo|2019
+catala|Oques Grasses|In the night|2019
+catala|Miki Núñez|Escriurem|2019
+catala|La Fúmiga|Mediterrània|2019
+catala|Suu|Tant de bo|2020
+catala|Lildami|Supermercat|2020
+catala|The Tyets|Olívia|2022
+catala|The Tyets|Coti x Coti|2023
+catala|Mushkaa|SexeSexy|2023
+catala|Figa Flawas|La Marina està morena|2024
+nadal|Bing Crosby|White Christmas|1942
+nadal|Perry Como|It's Beginning to Look a Lot Like Christmas|1951
+nadal|Eartha Kitt|Santa Baby|1953
+nadal|Elvis Presley|Blue Christmas|1957
+nadal|Bobby Helms|Jingle Bell Rock|1957
+nadal|Brenda Lee|Rockin' Around the Christmas Tree|1958
+nadal|Chuck Berry|Run Rudolph Run|1958
+nadal|Dean Martin|Let It Snow! Let It Snow! Let It Snow!|1959
+nadal|Darlene Love|Christmas (Baby Please Come Home)|1963
+nadal|The Ronettes|Sleigh Ride|1963
+nadal|Andy Williams|It's the Most Wonderful Time of the Year|1963
+nadal|Raphael|El tamborilero|1965
+nadal|Stevie Wonder|What Christmas Means to Me|1967
+nadal|José Feliciano|Feliz Navidad|1970
+nadal|The Jackson 5|Santa Claus Is Coming to Town|1970
+nadal|John Lennon|Happy Xmas (War Is Over)|1971
+nadal|Slade|Merry Xmas Everybody|1973
+nadal|Wizzard|I Wish It Could Be Christmas Everyday|1973
+nadal|Boney M.|Mary's Boy Child / Oh My Lord|1978
+nadal|Paul McCartney|Wonderful Christmastime|1979
+nadal|Jona Lewie|Stop the Cavalry|1980
+nadal|Band Aid|Do They Know It's Christmas?|1984
+nadal|Wham!|Last Christmas|1984
+nadal|Queen|Thank God It's Christmas|1984
+nadal|Shakin' Stevens|Merry Christmas Everyone|1985
+nadal|Chris Rea|Driving Home for Christmas|1986
+nadal|The Pogues|Fairytale of New York|1987
+nadal|Mecano|Un año más|1988
+nadal|Mariah Carey|All I Want for Christmas Is You|1994
+nadal|East 17|Stay Another Day|1994
+nadal|*NSYNC|Merry Christmas, Happy Holidays|1998
+nadal|Coldplay|Christmas Lights|2010
+nadal|Michael Bublé|Holly Jolly Christmas|2011
+nadal|Justin Bieber|Mistletoe|2011
+nadal|Kelly Clarkson|Underneath the Tree|2013
+nadal|Leona Lewis|One More Sleep|2013
+nadal|Ariana Grande|Santa Tell Me|2014
+nadal|Sia|Snowman|2017
+nadal|Ed Sheeran|Merry Christmas|2021
+verbena|Peret|Borriquito|1971
+verbena|Las Grecas|Te estoy amando locamente|1973
+verbena|Los Chunguitos|Dame veneno|1978
+verbena|Nacha Pop|Chica de ayer|1980
+verbena|Mecano|Me colé en una fiesta|1982
+verbena|Loquillo|Cadillac solitario|1983
+verbena|Radio Futura|Escuela de calor|1984
+verbena|La Unión|Lobo-hombre en París|1984
+verbena|Hombres G|Devuélveme a mi chica|1985
+verbena|Alaska y Dinarama|A quién le importa|1986
+verbena|Mecano|Hijo de la Luna|1986
+verbena|El Último de la Fila|Insurrección|1986
+verbena|Duncan Dhu|Cien gaviotas|1986
+verbena|Gabinete Caligari|Camino Soria|1987
+verbena|Tino Casal|Eloise|1988
+verbena|Georgie Dann|El chiringuito|1988
+verbena|Dúo Dinámico|Resistiré|1988
+verbena|Los Refrescos|Aquí no hay playa|1989
+verbena|Azúcar Moreno|Bandido|1990
+verbena|Héroes del Silencio|Entre dos tierras|1990
+verbena|Celtas Cortos|20 de abril|1991
+verbena|Los Del Río|Macarena|1993
+verbena|Los Rodríguez|Sin documentos|1993
+verbena|Georgie Dann|La barbacoa|1994
+verbena|Camela|Cuando zarpa el amor|1995
+verbena|Ricky Martin|María|1995
+verbena|Ketama|No estamos locos|1995
+verbena|Extremoduro|So payaso|1996
+verbena|Jarabe de Palo|La flaca|1996
+verbena|Ella Baila Sola|Lo echamos a suertes|1996
+verbena|Alejandro Sanz|Corazón partío|1997
+verbena|Estopa|La raja de tu falda|1999
+verbena|Ricky Martin|Livin' la vida loca|1999
+verbena|King África|La bomba|2000
+verbena|Estopa|Vino tinto|2001
+verbena|Las Ketchup|Aserejé|2002
+verbena|David Bisbal|Ave María|2002
+verbena|Chayanne|Torero|2002
+verbena|La Oreja de Van Gogh|Rosas|2003
+verbena|Fito & Fitipaldis|Soldadito marinero|2003
+verbena|Juanes|La camisa negra|2004
+verbena|Daddy Yankee|Gasolina|2004
+verbena|El Canto del Loco|Zapatillas|2005
+verbena|Pereza|Princesas|2005
+verbena|Melendi|Caminando por la vida|2005
+verbena|Enrique Iglesias|Bailando|2014
+verbena|Rosalía|Malamente|2018
+verbena|Aitana|Lo malo|2018
+verbena|C. Tangana|Tú me dejaste de querer|2020
+verbena|Rosalía|Despechá|2022
+verbena|Quevedo|Quédate|2022
+verbena|Chanel|SloMo|2021
+verbena|Shakira|Shakira: Bzrp Music Sessions, Vol. 53|2023
+cine|Audrey Hepburn|Moon River|1961
+cine|Dick Dale|Misirlou|1962
+cine|Henry Mancini|The Pink Panther Theme|1963
+cine|Shirley Bassey|Goldfinger|1964
+cine|Roy Orbison|Oh, Pretty Woman|1964
+cine|Chuck Berry|You Never Can Tell|1964
+cine|The Righteous Brothers|Unchained Melody|1965
+cine|Ennio Morricone|The Good, the Bad and the Ugly|1966
+cine|Lalo Schifrin|Mission: Impossible|1967
+cine|Simon & Garfunkel|Mrs. Robinson|1968
+cine|B.J. Thomas|Raindrops Keep Fallin' on My Head|1969
+cine|Stealers Wheel|Stuck in the Middle with You|1972
+cine|Paul McCartney & Wings|Live and Let Die|1973
+cine|John Williams|Star Wars Main Title|1977
+cine|Bee Gees|Stayin' Alive|1977
+cine|John Travolta|You're the One That I Want|1978
+cine|Irene Cara|Fame|1980
+cine|John Williams|The Imperial March|1980
+cine|John Williams|The Raiders March|1981
+cine|Vangelis|Chariots of Fire|1981
+cine|Survivor|Eye of the Tiger|1982
+cine|Irene Cara|Flashdance... What a Feeling|1983
+cine|Ray Parker Jr.|Ghostbusters|1984
+cine|Kenny Loggins|Footloose|1984
+cine|Harold Faltermeyer|Axel F|1984
+cine|Huey Lewis & The News|The Power of Love|1985
+cine|Simple Minds|Don't You (Forget About Me)|1985
+cine|Kate Bush|Running Up That Hill|1985
+cine|Kenny Loggins|Danger Zone|1986
+cine|Bill Medley|(I've Had) The Time of My Life|1987
+cine|Bryan Adams|(Everything I Do) I Do It for You|1991
+cine|Whitney Houston|I Will Always Love You|1992
+cine|Elton John|Can You Feel the Love Tonight|1994
+cine|Seal|Kiss from a Rose|1994
+cine|The Rembrandts|I'll Be There for You|1995
+cine|Randy Newman|You've Got a Friend in Me|1995
+cine|Céline Dion|My Heart Will Go On|1997
+cine|Sophie Ellis-Bextor|Murder on the Dancefloor|2001
+cine|Eminem|Lose Yourself|2002
+cine|Adele|Skyfall|2012
+cine|Idina Menzel|Let It Go|2013
+cine|Rodrigo Amarante|Tuyo|2015
+cine|Ryan Gosling|City of Stars|2016
+cine|Cecilia Krull|My Life Is Going On|2017
+cine|Lady Gaga|Shallow|2018
+cine|Carolina Gaitán|We Don't Talk About Bruno|2021
+guateque|Dúo Dinámico|Quince años tiene mi amor|1960
+guateque|The Beatles|Twist and Shout|1963
+guateque|The Beatles|She Loves You|1963
+guateque|Los Brincos|Flamenco|1964
+guateque|Concha Velasco|La chica ye-yé|1965
+guateque|The Rolling Stones|(I Can't Get No) Satisfaction|1965
+guateque|Los Bravos|Black Is Black|1966
+guateque|Los Brincos|Un sorbito de champagne|1966
+guateque|The Beach Boys|Good Vibrations|1966
+guateque|The Supremes|You Can't Hurry Love|1966
+guateque|Aretha Franklin|Respect|1967
+guateque|Raphael|Mi gran noche|1967
+guateque|Massiel|La, la, la|1968
+guateque|Karina|Las flechas del amor|1968
+guateque|The Beatles|Hey Jude|1968
+guateque|Elvis Presley|Suspicious Minds|1969
+guateque|The Jackson 5|I Want You Back|1969
+guateque|Fórmula V|Cuéntame|1969
+guateque|Los Diablos|Un rayo de sol|1970
+guateque|Joan Manuel Serrat|Mediterráneo|1971
+guateque|Jeanette|Soy rebelde|1971
+guateque|Camilo Sesto|Algo de mí|1971
+guateque|Led Zeppelin|Stairway to Heaven|1971
+guateque|Nino Bravo|Libre|1972
+guateque|Nino Bravo|Un beso y una flor|1972
+guateque|Stevie Wonder|Superstition|1972
+guateque|David Bowie|Starman|1972
+guateque|Mocedades|Eres tú|1973
+guateque|Fórmula V|Eva María|1973
+guateque|ABBA|Waterloo|1974
+guateque|Jeanette|Porque te vas|1974
+guateque|Cecilia|Un ramito de violetas|1975
+guateque|Queen|Bohemian Rhapsody|1975
+guateque|ABBA|Mamma Mia|1975
+guateque|ABBA|Dancing Queen|1976
+guateque|Boney M.|Daddy Cool|1976
+guateque|Eagles|Hotel California|1976
+guateque|Raffaella Carrà|Fiesta|1977
+guateque|Donna Summer|I Feel Love|1977
+guateque|Camilo Sesto|Vivir así es morir de amor|1978
+guateque|Gloria Gaynor|I Will Survive|1978
+guateque|Village People|Y.M.C.A.|1978
+guateque|Earth, Wind & Fire|September|1978
+guateque|Blondie|Heart of Glass|1978
+guateque|Raffaella Carrà|Hay que venir al sur|1978
+guateque|Donna Summer|Hot Stuff|1979
+guateque|Pink Floyd|Another Brick in the Wall, Pt. 2|1979

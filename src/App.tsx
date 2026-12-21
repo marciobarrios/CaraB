@@ -1,0 +1,59 @@
+import { useEffect, useState } from 'react'
+import { type Action, type Game, newGame, play, shuffle } from './game'
+import { type Lang, TEXT } from './i18n'
+import { Over } from './Over'
+import { type Settings, Setup } from './Setup'
+import { SONGS, songsIn, yearOf } from './songs'
+import { Table } from './Table'
+
+const read = <T,>(key: string): T | null => {
+  try { return JSON.parse(localStorage.getItem(key) ?? 'null') } catch { return null }
+}
+const write = (key: string, value: unknown) => {
+  try { localStorage.setItem(key, JSON.stringify(value)) } catch { /* mode privat: es juga sense desar */ }
+}
+
+/** Una partida desada només serveix si totes les cançons encara són a la llista. */
+function savedGame() {
+  const g = read<Game>('carab.game')
+  const known = new Set(SONGS.map((s) => s.id))
+  return g && g.phase !== 'over' && [g.current, ...g.deck, ...g.players.flatMap((p) => p.line)].every((id) => known.has(id)) ? g : null
+}
+
+const DEFAULTS: Settings = { players: [{ name: '', look: 0 }, { name: '', look: 0 }], themes: ['temazos', 'catala'], target: 7 }
+
+export function App() {
+  const [lang, setLang] = useState<Lang>(() => read('carab.lang') ?? 'ca')
+  const [settings, setSettings] = useState<Settings>(() => read('carab.settings') ?? DEFAULTS)
+  const [game, setGame] = useState<Game | null>(savedGame)
+  const [open, setOpen] = useState(false)
+  const t = TEXT[lang]
+
+  useEffect(() => { write('carab.lang', lang); document.documentElement.lang = lang }, [lang])
+  useEffect(() => write('carab.settings', settings), [settings])
+  useEffect(() => write('carab.game', game), [game])
+
+  // Que la tauleta no s'adormi a mitja partida.
+  useEffect(() => {
+    if (!open || !('wakeLock' in navigator)) return
+    let lock: WakeLockSentinel | undefined
+    const ask = () => { if (document.visibilityState === 'visible') navigator.wakeLock.request('screen').then((l) => { lock = l }, () => {}) }
+    ask()
+    document.addEventListener('visibilitychange', ask)
+    return () => { document.removeEventListener('visibilitychange', ask); lock?.release() }
+  }, [open])
+
+  const start = (s: Settings) => {
+    const players = s.players.filter((p) => p.name.trim()).map((p) => ({ ...p, name: p.name.trim() }))
+    setGame(newGame(shuffle(players), shuffle(songsIn(s.themes).map((x) => x.id)), s.target))
+    setOpen(true)
+  }
+  const send = (a: Action) => setGame((g) => g && play(g, a, yearOf))
+
+  if (game && open && game.phase === 'over') return <Over game={game} t={t} onAgain={() => { setOpen(false); setGame(null) }} />
+  if (game && open) return <Table game={game} send={send} t={t} onLeave={() => setOpen(false)} />
+  return (
+    <Setup settings={settings} onChange={setSettings} onStart={start} t={t} lang={lang} onLang={setLang}
+      onResume={game && game.phase !== 'over' ? () => setOpen(true) : undefined} />
+  )
+}

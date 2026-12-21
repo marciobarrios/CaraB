@@ -1,0 +1,213 @@
+import { Fragment, useEffect, useRef, useState } from 'react'
+import { Avatar, Cover, Icon, Pick } from './art'
+import { type Action, BUY_COST, type Game, MAX_PICKS, challengers } from './game'
+import type { Text } from './i18n'
+import { song } from './songs'
+import { jingle, useAudio } from './useAudio'
+
+type Props = { game: Game; send: (a: Action) => void; t: Text; onLeave: () => void }
+
+export function Table({ game, send, t, onLeave }: Props) {
+  const { players, turn, phase, slot, rivals, current, winner } = game
+  const me = players[turn]
+  const audio = useAudio(current)
+  const [rival, setRival] = useState<number | null>(null)
+  const leave = useRef<HTMLDialogElement>(null)
+  const shelf = useRef<HTMLOListElement>(null)
+  const { drag, hover, handlers } = useSleeveDrag(shelf, phase === 'listen', (s) => send({ type: 'place', slot: s }))
+  const available = challengers(game)
+  const track = song(current)
+
+  useEffect(() => { if (phase === 'reveal') jingle(winner !== null) }, [phase, winner])
+  useEffect(() => setRival(null), [phase, current])
+  // En pantalles petites, porta a la vista el forat triat o el disc nou.
+  useEffect(() => {
+    shelf.current?.querySelector('[data-focus]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
+  }, [slot, phase])
+
+  const choose = (s: number) => {
+    if (phase === 'listen') send({ type: 'place', slot: s })
+    else if (phase === 'contest' && rival !== null) { send({ type: 'contest', player: rival, slot: s }); setRival(null) }
+  }
+  const taken = (s: number) => s === slot || rivals.some((r) => r.slot === s)
+  const picking = phase === 'listen' || (phase === 'contest' && rival !== null)
+  const next = players[(turn + 1) % players.length]
+  const ending = players.some((p) => p.line.length >= game.target) || !game.deck.length
+
+  return (
+    <main className={`table phase-${phase}`}>
+      <header className="bar">
+        <ul className="scores">
+          {players.map((p, i) => (
+            <li key={i} aria-current={i === turn || undefined}>
+              <Avatar name={p.name} look={p.look} size={48} />
+              <span className="who">{p.name}</span>
+              <span className="count" aria-label={t.records(p.line.length)}>{p.line.length}<small>/{game.target}</small></span>
+              <span className="picks" role="img" aria-label={t.picks(p.picks)}>{Array.from({ length: MAX_PICKS }, (_, n) => <Pick key={n} off={n >= p.picks} />)}</span>
+            </li>
+          ))}
+        </ul>
+        <button type="button" className="mini" aria-label={t.leave} onClick={() => leave.current?.showModal()}><Icon name="cross" /></button>
+      </header>
+
+      <section className="stage">
+        <Deck {...audio} t={t} />
+
+        {phase === 'reveal' ? (
+          <div className="reveal" key={current}>
+            <div className="flip">
+              <div className="sleeve blank" aria-hidden="true"><span>B</span></div>
+              <div className="sleeve front"><Cover seed={current} /><strong className="year">{track.year}</strong></div>
+            </div>
+            <div className="told" role="status">
+              <h2>{track.title}</h2>
+              <p className="artist">{track.artist}</p>
+              <p className={winner === null ? 'verdict bad' : 'verdict'}>{winner === null ? t.lost : winner === turn ? t.won(me.name) : t.stolen(players[winner].name)}</p>
+              <label className="check"><input type="checkbox" checked={game.named} disabled={!game.named && me.picks >= MAX_PICKS} onChange={() => send({ type: 'named' })} /><span>{t.named(me.name)} (+1 <Pick />)</span></label>
+              <button type="button" className="key key-main" onClick={() => send({ type: 'next' })}>{ending ? t.finish : t.next(next.name)}</button>
+              <p className="credit">{t.courtesy}. <a href={track.url} target="_blank" rel="noreferrer">{t.apple}</a></p>
+            </div>
+          </div>
+        ) : phase === 'contest' ? (
+          <div className="panel">
+            <h1>{t.contestTitle}</h1>
+            <p>{rival === null ? t.contestHelp : t.contestPick(players[rival].name)}</p>
+            <div className="callers">
+              {players.map((p, i) => i !== turn && (
+                <button type="button" key={i} aria-pressed={rival === i || rivals.some((r) => r.player === i)} disabled={!available.includes(i) && !rivals.some((r) => r.player === i)}
+                  onClick={() => (available.includes(i) ? setRival(rival === i ? null : i) : send({ type: 'withdraw', player: i }))}>
+                  <Avatar name={p.name} look={p.look} size={72} /><span>{p.name}</span>
+                </button>
+              ))}
+            </div>
+            <button type="button" className="key key-main" onClick={() => send({ type: 'reveal' })}>{t.flip}</button>
+          </div>
+        ) : (
+          <div className="panel">
+            <h1>{t.turn(me.name)}</h1>
+            <p>{audio.failed ? t.audioError : slot === null ? t.listen : t.placed}</p>
+            <div className="hand">
+              <div className={`sleeve blank loose${drag ? ' lifted' : ''}${slot !== null ? ' gone' : ''}`} role="img" aria-label={t.sleeve} {...handlers}><span>B</span></div>
+              <div className="moves">
+                {audio.failed && <button type="button" className="key key-main" onClick={() => send({ type: 'swap' })}>{t.swap}</button>}
+                {slot !== null && <button type="button" className="key key-main" onClick={() => send({ type: 'confirm' })}>{t.confirm}</button>}
+                <button type="button" className="key" disabled={me.picks < 1 || !game.deck.length} onClick={() => send({ type: 'skip' })}>{t.skip}<span className="cost">1<Pick /></span></button>
+                <button type="button" className="key" disabled={me.picks < BUY_COST || !game.deck.length} onClick={() => send({ type: 'buy' })}>{t.buy}<span className="cost">{BUY_COST}<Pick /></span></button>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+
+      <ol className="shelf" ref={shelf} aria-label={t.line(me.name)} style={{ '--n': me.line.length } as React.CSSProperties}>
+        {[...me.line, null].map((id, i) => (
+          <Fragment key={id ?? 'end'}>
+            {phase !== 'reveal' && (
+              <li className="gap" data-slot={i} data-focus={(phase === 'listen' && slot === i) || undefined}>
+                {taken(i) ? (
+                  <Claim blank={slot === i} by={slot === i ? me : players[rivals.find((r) => r.slot === i)!.player]} />
+                ) : (
+                  <button type="button" className={hover === i ? 'slot hot' : 'slot'} disabled={!picking} aria-label={t.slot(i + 1)} onClick={() => choose(i)}><Icon name="plus" /></button>
+                )}
+              </li>
+            )}
+            {id !== null && (
+              <li className={phase === 'reveal' && id === current ? 'disc fresh' : 'disc'} data-focus={(phase === 'reveal' && id === current) || undefined}>
+                <Cover seed={id} /><strong className="year">{song(id).year}</strong><span className="name">{song(id).title}</span><span className="by">{song(id).artist}</span>
+              </li>
+            )}
+          </Fragment>
+        ))}
+      </ol>
+
+      {drag && <div className="sleeve blank ghost" aria-hidden="true" style={{ translate: `${drag.x}px ${drag.y}px` }}><span>B</span></div>}
+
+      <dialog ref={leave} className="sheet">
+        <h2>{t.leaveTitle}</h2>
+        <p>{t.leaveBody}</p>
+        <div className="row">
+          <button type="button" className="key key-main" onClick={() => leave.current?.close()}>{t.stay}</button>
+          <button type="button" className="key" onClick={onLeave}>{t.leave}</button>
+        </div>
+      </dialog>
+    </main>
+  )
+}
+
+function Claim({ by, blank }: { by: { name: string; look: number }; blank: boolean }) {
+  return <div className={blank ? 'claim sleeve blank' : 'claim bet'}>{blank ? <span>B</span> : <Pick />}<Avatar name={by.name} look={by.look} size={40} /></div>
+}
+
+/** Plat, disc i braç. El braç avança cap al centre a mesura que passa la cançó. */
+function Deck({ playing, progress, toggle, failed, t }: ReturnType<typeof useAudio> & { t: Text }) {
+  const down = playing || progress > 0
+  return (
+    <div className="deck">
+      <button type="button" className={playing ? 'platter spin' : 'platter'} onClick={toggle} disabled={failed} aria-label={playing ? t.pause : t.play}>
+        <div className="grooves" /><span className="label">B</span>
+      </button>
+      <svg className="arm" viewBox="0 0 60 200" aria-hidden="true" style={{ rotate: `${down ? 17 + progress * 15 : 0}deg` }}>
+        <circle cx="30" cy="28" r="22" /><path d="M30 28v118l-9 26" /><path className="head" d="m12 166 16 6-8 24-16-6z" />
+      </svg>
+      <button type="button" className="key key-play" onClick={toggle} disabled={failed} aria-label={playing ? t.pause : t.play}><Icon name={playing ? 'pause' : 'play'} /></button>
+    </div>
+  )
+}
+
+/** Arrossegar la funda: troba el forat més proper i desplaça el prestatge en tocar les vores. */
+function useSleeveDrag(shelf: React.RefObject<HTMLOListElement | null>, enabled: boolean, onDrop: (slot: number) => void) {
+  const [drag, setDrag] = useState<{ x: number; y: number } | null>(null)
+  const [hover, setHover] = useState<number | null>(null)
+  const point = useRef<{ x: number; y: number } | null>(null)
+
+  const nearest = () => {
+    const box = shelf.current?.getBoundingClientRect()
+    const p = point.current
+    if (!box || !p || p.y < box.top - 70) return null
+    let best: { slot: number; d: number } | null = null
+    for (const el of shelf.current!.querySelectorAll<HTMLElement>('[data-slot]')) {
+      const r = el.getBoundingClientRect()
+      const d = Math.abs(p.x - (r.left + r.width / 2))
+      if (!best || d < best.d) best = { slot: Number(el.dataset.slot), d }
+    }
+    return best?.slot ?? null
+  }
+
+  const dragging = drag !== null
+  useEffect(() => {
+    if (!dragging) return
+    let frame = requestAnimationFrame(function tick() {
+      const el = shelf.current
+      if (el && point.current) {
+        const { x } = point.current
+        if (nearest() !== null) el.scrollLeft += x < 60 ? -9 : x > innerWidth - 60 ? 9 : 0
+        setHover(nearest())
+      }
+      frame = requestAnimationFrame(tick)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [dragging])
+
+  const stop = () => { point.current = null; setDrag(null); setHover(null) }
+  const handlers = {
+    onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
+      if (!enabled || !e.isPrimary) return
+      e.currentTarget.setPointerCapture(e.pointerId)
+      point.current = { x: e.clientX, y: e.clientY }
+      setDrag(point.current)
+    },
+    onPointerMove: (e: React.PointerEvent) => {
+      if (!point.current) return
+      point.current = { x: e.clientX, y: e.clientY }
+      setDrag(point.current)
+    },
+    onPointerUp: () => {
+      if (!point.current) return
+      const s = nearest()
+      stop()
+      if (s !== null) onDrop(s)
+    },
+    onPointerCancel: stop,
+  }
+  return { drag, hover, handlers }
+}
