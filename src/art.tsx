@@ -23,12 +23,39 @@ export const Pick = ({ off = false }: { off?: boolean }) => (
   </svg>
 )
 
-export const Icon = ({ name }: { name: 'play' | 'pause' | 'plus' | 'cross' }) => (
+export const Icon = ({ name }: { name: 'play' | 'pause' | 'plus' | 'cross' | 'check' }) => (
   <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
     {name === 'play' && <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.720l-12-7.5A1 1 0 0 0 7 4.5Z" />}
     {name === 'pause' && <path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" />}
     {name === 'plus' && <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" />}
+    {name === 'check' && <path d="m9.5 19.5-7-7L5.5 9.5l4 4 9-9 3 3z" />}
     {name === 'cross' && <path d="m6.5 4 5.5 5.5L17.5 4 20 6.5 14.5 12l5.5 5.5-2.5 2.5-5.5-5.5L6.5 20 4 17.5 9.5 12 4 6.5z" />}
+  </svg>
+)
+
+/** Record label. The text is decorative and turns with the platter. */
+export const Label = () => (
+  <svg className="label" viewBox="0 0 100 100" aria-hidden="true">
+    <circle className="paper" cx="50" cy="50" r="50" />
+    <circle className="rule" cx="50" cy="50" r="46" /><circle className="rule" cx="50" cy="50" r="15" />
+    <text className="side" x="49" y="31">B</text>
+    <text x="18" y="52.5">45</text><text x="82" y="52.5">RPM</text>
+    <path className="rule" d="M30 72h40M34 78h32M40 84h20" />
+  </svg>
+)
+
+/** Tonearm: the base is fixed; `reach` brings it to the record and `track` moves it along with the song. */
+export const Arm = ({ down, progress }: { down: boolean; progress: number }) => (
+  <svg className="arm" viewBox="0 0 60 200" aria-hidden="true">
+    <circle className="base" cx="30" cy="28" r="24" /><circle className="base-top" cx="30" cy="28" r="18" />
+    <g className="reach" style={{ rotate: `${down ? 17 : 0}deg` }}>
+      <g className="track" style={{ rotate: `${down ? progress * 15 : 0}deg` }}>
+        <rect className="weight" x="21" y="-4" width="18" height="17" rx="3" /><path className="weight-line" d="M21 2h18M21 7h18" />
+        <path className="tube" d="M30 12v134l-9 26" /><path className="tube-light" d="M29 12v134l-9 26" />
+        <circle className="pivot" cx="30" cy="28" r="9" /><circle className="pivot-top" cx="30" cy="28" r="3.5" />
+        <g transform="translate(21 170) rotate(19)"><path className="lift" d="M6 6h8" /><rect className="shell" x="-7" y="-5" width="14" height="28" rx="2.5" /><rect className="cartridge" x="-4.5" y="8" width="9" height="12" rx="1" /></g>
+      </g>
+    </g>
   </svg>
 )
 

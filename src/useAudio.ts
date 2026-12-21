@@ -21,7 +21,8 @@ export function useAudio(id: number) {
     const on = {
       play: () => setPlaying(true),
       pause: () => setPlaying(false),
-      ended: () => setPlaying(false),
+      // When the clip ends, the arm goes back to its rest.
+      ended: () => { setPlaying(false); setProgress(0) },
       timeupdate: () => setProgress(audio.duration ? audio.currentTime / audio.duration : 0),
       error: async () => {
         if (retried) return setFailed(true)

@@ -1,51 +1,53 @@
 # Cara B
 
-Joc musical per a tota la família en una sola tauleta (o mòbil): escolta un fragment, posa la cançó al seu lloc de la línia del temps i, si creus que l'altre s'equivoca, crida «Cara B!».
+A music game for the whole family on a single tablet (or phone): listen to a clip, put the song in its place on the timeline and, if you think someone else got it wrong, shout "Cara B!".
 
-## Jugar
+The game itself is in Spanish and Catalan.
+
+## Play
 
 ```sh
 pnpm install
-pnpm dev        # mostra també l'adreça de la xarxa local, per obrir-lo des de la tauleta
+pnpm dev        # also prints the local network address, to open it from the tablet
 ```
 
-Cal connexió: els fragments de 30 segons venen directament d'iTunes. La partida es desa al dispositiu.
+It needs an internet connection: the 30-second clips come straight from iTunes. The game in progress is saved on the device.
 
-## Desplegament
+## Deployment
 
-És a https://carab-kappa.vercel.app, protegit amb Vercel Authentication: cal entrar amb un compte que tingui accés al projecte. No es desplega sol en fer push; per publicar canvis:
+It lives at https://carab-kappa.vercel.app, protected with Vercel Authentication: you need to sign in with an account that has access to the project. Pushing doesn't deploy it; to publish changes:
 
 ```sh
 vercel deploy --prod
 ```
 
-## Canviar cançons
+## Changing songs
 
-La llista és a `data/songs.txt`, amb una cançó per línia:
+The list is in `data/songs.txt`, one song per line:
 
 ```
-tema|artista|títol|any|id d'iTunes
+theme|artist|title|year|iTunes id
 ```
 
-L'id és opcional i serveix per triar una gravació concreta (per exemple, si surt un remix).
+The id is optional and picks a specific recording (for example, if a remix comes up).
 
-Per corregir un any o treure una cançó, edita la línia i executa `pnpm songs`. Per afegir-ne, busca'n abans el fragment:
+To correct a year or remove a song, edit the line and run `pnpm songs`. To add songs, look up their clips first:
 
 ```sh
-node scripts/research.mjs itunes   # només busca les que no té desades a data/cache
+node scripts/research.mjs itunes   # only looks up the ones not already saved in data/cache
 pnpm songs
 ```
 
-`pnpm songs` necessita `data/cache/itunes.json`, que no es puja al repositori. Si no el tens, la primera ordre el torna a crear (uns 15 minuts, perquè iTunes limita el ritme).
+`pnpm songs` needs `data/cache/itunes.json`, which isn't committed to the repository. If you don't have it, the first command creates it again (about 15 minutes, because iTunes limits the request rate).
 
-L'any és el de la primera publicació de la versió que sona. `node scripts/check-years.mjs` compara els anys amb iTunes, MusicBrainz i Wikidata després d'executar `research.mjs mb` i `research.mjs wd`.
+The year is when the version you hear was first released. `node scripts/check-years.mjs` compares the years with iTunes, MusicBrainz and Wikidata, after running `research.mjs mb` and `research.mjs wd`.
 
-## Codi
+## Code
 
-- `src/game.ts`: les regles, sense interfície. Els tests són a `src/game.test.ts`.
-- `src/Table.tsx`, `src/Setup.tsx`, `src/Over.tsx`: les tres pantalles.
-- `src/art.tsx`: avatars (DiceBear, CC0) i portades generades.
+- `src/game.ts`: the rules, with no interface. The tests are in `src/game.test.ts`.
+- `src/Table.tsx`, `src/Setup.tsx`, `src/Over.tsx`: the three screens.
+- `src/art.tsx`: avatars (DiceBear, CC0) and generated covers.
 
-## Ús privat
+## Private use
 
-Les condicions d'Apple només permeten els fragments per promocionar la seva botiga. Aquest projecte és per jugar a casa: no el publiquis obertament.
+Apple's terms only allow the clips to be used to promote its store. This project is for playing at home: don't publish it openly.

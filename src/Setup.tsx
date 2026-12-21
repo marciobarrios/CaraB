@@ -40,8 +40,8 @@ export function Setup({ settings, onChange, onStart, onResume, t, lang, onLang }
         <h1>Cara B</h1>
         <p>{t.tagline}</p>
         <div className="intro-links">
-          <button type="button" className="text-button" onClick={() => rules.current?.showModal()}>{t.rules}</button>
-          <button type="button" className="text-button" lang={lang === 'ca' ? 'es' : 'ca'} onClick={() => onLang(lang === 'ca' ? 'es' : 'ca')}>{lang === 'ca' ? 'Castellano' : 'Català'}</button>
+          <button type="button" className="key key-small" onClick={() => rules.current?.showModal()}>{t.rules}</button>
+          <button type="button" className="key key-small" lang={lang === 'ca' ? 'es' : 'ca'} onClick={() => onLang(lang === 'ca' ? 'es' : 'ca')}>{lang === 'ca' ? 'Castellano' : 'Català'}</button>
         </div>
       </header>
 
@@ -74,7 +74,7 @@ export function Setup({ settings, onChange, onStart, onResume, t, lang, onLang }
               const on = themes.includes(id)
               return (
                 <button type="button" key={id} className="theme" aria-pressed={on} onClick={() => set({ themes: on ? themes.filter((x) => x !== id) : [...themes, id] })}>
-                  <Cover seed={COVERS[id]} />
+                  <span className="print"><Cover seed={COVERS[id]} /><span className="tick"><Icon name="check" /></span></span>
                   <strong>{t.themes[id]}</strong>
                   <span>{t.hints[id]}</span>
                   <span>{t.songs(songsIn([id]).length)}</span>
@@ -87,7 +87,7 @@ export function Setup({ settings, onChange, onStart, onResume, t, lang, onLang }
         <fieldset className="goal">
           <legend>{t.goal}</legend>
           {TARGETS.map((n) => (
-            <label key={n}><input type="radio" name="target" checked={target === n} onChange={() => set({ target: n })} /><span>{t.records(n)}</span></label>
+            <label key={n}><input type="radio" name="target" checked={target === n} onChange={() => set({ target: n })} /><span className="key">{t.records(n)}</span></label>
           ))}
         </fieldset>
 

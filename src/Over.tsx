@@ -7,7 +7,7 @@ export function Over({ game, t, onAgain }: { game: Game; t: Text; onAgain: () =>
   return (
     <main className="over">
       <div className="podium">
-        <div className="big-record spin" aria-hidden="true"><div className="grooves" /></div>
+        <div className="big-record" aria-hidden="true"><div className="grooves" /></div>
         <Avatar name={first.name} look={first.look} size={200} />
       </div>
       <h1>{t.winner(first.name)}</h1>
