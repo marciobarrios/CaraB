@@ -7,7 +7,7 @@ const out = new URL(`../data/cache/${mode}.json`, import.meta.url)
 fs.mkdirSync(new URL('../data/cache/', import.meta.url), { recursive: true })
 const cache = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out)) : {}
 const songs = fs.readFileSync(new URL('../data/songs.txt', import.meta.url), 'utf8')
-  .split('\n').filter((l) => l && !l.startsWith('#')).map((l) => { const [, artist, title] = l.split('|'); return { artist, title, key: `${artist}|${title}` } })
+  .split('\n').filter((l) => l && !l.startsWith('#')).map((l) => { const [, artist, title, , forced] = l.split('|'); return { artist, title, forced: Number(forced), key: `${artist}|${title}` } })
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const get = async (url) => {
   for (let i = 0; i < 25; i++) {
@@ -17,9 +17,9 @@ const get = async (url) => {
   throw new Error('no response ' + url)
 }
 const base = (t) => t.replace(/[¿?!¡]/g, '')
+const itunesRows = ({ results }) => results.map((r) => ({ id: r.trackId, artist: r.artistName, title: r.trackName, album: r.collectionName, date: r.releaseDate, preview: r.previewUrl, url: r.trackViewUrl }))
 const sources = {
-  itunes: { wait: 3100, run: async (s) => (await get('https://itunes.apple.com/search?' + new URLSearchParams({ term: `${s.artist} ${base(s.title)}`, country: 'es', media: 'music', entity: 'song', limit: 25 }))).results
-    .map((r) => ({ id: r.trackId, artist: r.artistName, title: r.trackName, album: r.collectionName, date: r.releaseDate, preview: r.previewUrl, url: r.trackViewUrl })) },
+  itunes: { wait: 3100, run: async (s) => itunesRows(await get('https://itunes.apple.com/search?' + new URLSearchParams({ term: `${s.artist} ${base(s.title)}`, country: 'es', media: 'music', entity: 'song', limit: 25 }))) },
   mb: { wait: 1100, run: async (s) => { const q = (x) => '"' + x.replace(/["\\]/g, '') + '"'
     return (await get('https://musicbrainz.org/ws/2/recording?' + new URLSearchParams({ query: `recording:${q(s.title)} AND artist:${q(s.artist)} AND firstreleasedate:[1900 TO 2027]`, fmt: 'json', limit: 100 }))).recordings
       .map((r) => ({ title: r.title, date: r['first-release-date'], credit: r['artist-credit']?.map((a) => a.name).join(' & '), note: r.disambiguation })) } },
@@ -33,8 +33,10 @@ const sources = {
 }
 const { wait, run } = sources[mode]
 for (const s of songs) {
-  if (cache[s.key]) continue
-  cache[s.key] = await run(s)
+  const found = cache[s.key]
+  const lacks = mode === 'itunes' && s.forced && !found?.some((r) => r.id === s.forced)
+  if (found && !lacks) continue
+  cache[s.key] = [...(lacks ? itunesRows(await get(`https://itunes.apple.com/lookup?id=${s.forced}&country=es`)) : []), ...(found ?? (await run(s)))]
   fs.writeFileSync(out, JSON.stringify(cache))
   await sleep(wait)
 }

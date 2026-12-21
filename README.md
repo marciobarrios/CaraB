@@ -16,8 +16,10 @@ Cal connexió: els fragments de 30 segons venen directament d'iTunes. La partida
 La llista és a `data/songs.txt`, amb una cançó per línia:
 
 ```
-tema|artista|títol|any
+tema|artista|títol|any|id d'iTunes
 ```
+
+L'id és opcional i serveix per triar una gravació concreta (per exemple, si surt un remix).
 
 Per corregir un any o treure una cançó, edita la línia i executa `pnpm songs`. Per afegir-ne, busca'n abans el fragment:
 

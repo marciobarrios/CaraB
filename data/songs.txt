@@ -1,4 +1,4 @@
-# tema | artista | títol | any de la primera publicació
+# tema|artista|títol|any de la primera publicació|id d'iTunes (opcional, per forçar una gravació)
 temazos|Blondie|Call Me|1980
 temazos|Queen|Another One Bites the Dust|1980
 temazos|Soft Cell|Tainted Love|1981
@@ -18,9 +18,9 @@ temazos|Madonna|Like a Prayer|1989
 temazos|Depeche Mode|Enjoy the Silence|1990
 temazos|Nirvana|Smells Like Teen Spirit|1991
 temazos|R.E.M.|Losing My Religion|1991
-temazos|Snap!|Rhythm Is a Dancer|1992
+temazos|Snap!|Rhythm Is a Dancer|1992|1437353059
 temazos|4 Non Blondes|What's Up?|1992
-temazos|Haddaway|What Is Love|1993
+temazos|Haddaway|What Is Love|1993|1731434189
 temazos|The Cranberries|Zombie|1994
 temazos|Oasis|Wonderwall|1995
 temazos|Coolio|Gangsta's Paradise|1995
@@ -29,7 +29,7 @@ temazos|Backstreet Boys|Everybody (Backstreet's Back)|1997
 temazos|Aqua|Barbie Girl|1997
 temazos|Cher|Believe|1998
 temazos|Britney Spears|...Baby One More Time|1998
-temazos|Eiffel 65|Blue (Da Ba Dee)|1998
+temazos|Eiffel 65|Blue (Da Ba Dee)|1998|358200264
 temazos|Lou Bega|Mambo No. 5|1999
 temazos|Red Hot Chili Peppers|Californication|1999
 temazos|Coldplay|Yellow|2000
@@ -44,7 +44,7 @@ temazos|Amy Winehouse|Rehab|2006
 temazos|Rihanna|Umbrella|2007
 temazos|Coldplay|Viva la Vida|2008
 temazos|Lady Gaga|Poker Face|2008
-temazos|The Black Eyed Peas|I Gotta Feeling|2009
+temazos|Black Eyed Peas|I Gotta Feeling|2009
 temazos|Adele|Rolling in the Deep|2010
 temazos|Carly Rae Jepsen|Call Me Maybe|2011
 temazos|PSY|Gangnam Style|2012
@@ -71,23 +71,21 @@ temazos|HUNTR/X|Golden|2025
 catala|Raimon|Al vent|1963
 catala|Lluís Llach|L'estaca|1968
 catala|Joan Manuel Serrat|Paraules d'amor|1968
-catala|Joan Manuel Serrat|Cançó de matinada|1966
-catala|Maria del Mar Bonet|Què volen aquesta gent?|1968
-catala|Pau Riba|Noia de porcellana|1969
+catala|Pau Riba|Noia de porcellana|1970
 catala|Jaume Sisa|Qualsevol nit pot sortir el sol|1975
 catala|Al Tall|Tio Canya|1976
-catala|Sopa de Cabra|L'Empordà|1989
-catala|Sopa de Cabra|El boig de la ciutat|1990
-catala|Sopa de Cabra|Camins|1991
+catala|Sopa de Cabra|L'Empordà|1989|864701887
+catala|Sopa de Cabra|El boig de la ciutat|1989
+catala|Sopa de Cabra|Camins|2001
 catala|Sau|Boig per tu|1990
-catala|Sau|El tren de mitjanit|1991
+catala|Sau|Tren de mitjanit|1991
 catala|Lax'n'Busto|Miami Beach|1991
 catala|Lax'n'Busto|Llença't|2000
 catala|Els Pets|Bon dia|1997
 catala|Els Pets|S'ha acabat|1991
-catala|Els Pets|Una estona de cel|2001
+catala|Els Pets|Una estona de cel|1997
 catala|Antònia Font|Alegria|2002
-catala|Antònia Font|Wa yeah!|2004
+catala|Antònia Font|Wa yeah!|2006
 catala|Antònia Font|Batiscafo Katiuscas|2006
 catala|Obrint Pas|La flama|2004
 catala|Gossos|Corren|2007
@@ -98,31 +96,31 @@ catala|Manel|Teresa Rampell|2013
 catala|Els Amics de les Arts|Jean-Luc|2009
 catala|Els Amics de les Arts|L'home que treballa fent de gos|2009
 catala|Els Amics de les Arts|Louisiana o els camps de cotó|2012
-catala|La Gossa Sorda|Camals mullats|2006
+catala|La Gossa Sorda|Camals mullats|2008
 catala|Els Catarres|Jenifer|2011
 catala|Els Catarres|Vull estar amb tu|2013
-catala|Els Catarres|Invencibles|2015
+catala|Els Catarres|Invencibles|2013
 catala|Blaumut|Pa amb oli i sal|2012
 catala|Joan Dausà|Jo mai mai|2012
-catala|Txarango|Músic de carrer|2012
+catala|Txarango|Músic de carrer|2014
 catala|Txarango|Compta amb mi|2014
 catala|Txarango|Una lluna a l'aigua|2017
 catala|Zoo|Estiu|2014
 catala|Doctor Prats|Aham Sigah|2016
 catala|Doctor Prats|Caminem lluny|2018
-catala|Buhos|Volcans|2017
+catala|Buhos|Volcans|2018
 catala|Buhos|Barcelona s'il·lumina|2016
-catala|Oques Grasses|Sta guai|2018
-catala|Oques Grasses|La gent que estimo|2019
+catala|Oques Grasses|Sta guai|2019
+catala|Oques Grasses|La gent que estimo|2021
 catala|Oques Grasses|In the night|2019
 catala|Miki Núñez|Escriurem|2019
-catala|La Fúmiga|Mediterrània|2019
-catala|Suu|Tant de bo|2020
-catala|Lildami|Supermercat|2020
-catala|The Tyets|Olívia|2022
+catala|La Fúmiga|Mediterrània|2018
+catala|Suu|Tant de bo|2019
+catala|Lildami|Supermercat|2022
+catala|The Tyets|Olívia|2023
 catala|The Tyets|Coti x Coti|2023
-catala|Mushkaa|SexeSexy|2023
-catala|Figa Flawas|La Marina està morena|2024
+catala|Mushkaa|SexeSexy|2024
+catala|Figa Flawas|La Marina Sta Morena|2024
 nadal|Bing Crosby|White Christmas|1942
 nadal|Perry Como|It's Beginning to Look a Lot Like Christmas|1951
 nadal|Eartha Kitt|Santa Baby|1953
@@ -137,7 +135,7 @@ nadal|Andy Williams|It's the Most Wonderful Time of the Year|1963
 nadal|Raphael|El tamborilero|1965
 nadal|Stevie Wonder|What Christmas Means to Me|1967
 nadal|José Feliciano|Feliz Navidad|1970
-nadal|The Jackson 5|Santa Claus Is Coming to Town|1970
+nadal|Jackson 5|Santa Claus Is Coming to Town|1970
 nadal|John Lennon|Happy Xmas (War Is Over)|1971
 nadal|Slade|Merry Xmas Everybody|1973
 nadal|Wizzard|I Wish It Could Be Christmas Everyday|1973
@@ -164,7 +162,7 @@ nadal|Sia|Snowman|2017
 nadal|Ed Sheeran|Merry Christmas|2021
 verbena|Peret|Borriquito|1971
 verbena|Las Grecas|Te estoy amando locamente|1973
-verbena|Los Chunguitos|Dame veneno|1978
+verbena|Los Chunguitos|Dame veneno|1977
 verbena|Nacha Pop|Chica de ayer|1980
 verbena|Mecano|Me colé en una fiesta|1982
 verbena|Loquillo|Cadillac solitario|1983
@@ -179,16 +177,16 @@ verbena|Gabinete Caligari|Camino Soria|1987
 verbena|Tino Casal|Eloise|1988
 verbena|Georgie Dann|El chiringuito|1988
 verbena|Dúo Dinámico|Resistiré|1988
-verbena|Los Refrescos|Aquí no hay playa|1989
+verbena|The Refrescos|Aquí no hay playa|1989
 verbena|Azúcar Moreno|Bandido|1990
 verbena|Héroes del Silencio|Entre dos tierras|1990
 verbena|Celtas Cortos|20 de abril|1991
 verbena|Los Del Río|Macarena|1993
 verbena|Los Rodríguez|Sin documentos|1993
 verbena|Georgie Dann|La barbacoa|1994
-verbena|Camela|Cuando zarpa el amor|1995
+verbena|Camela|Cuando zarpa el amor|2004
 verbena|Ricky Martin|María|1995
-verbena|Ketama|No estamos locos|1995
+verbena|Ketama|No estamos lokos|1995
 verbena|Extremoduro|So payaso|1996
 verbena|Jarabe de Palo|La flaca|1996
 verbena|Ella Baila Sola|Lo echamos a suertes|1996
@@ -197,11 +195,11 @@ verbena|Estopa|La raja de tu falda|1999
 verbena|Ricky Martin|Livin' la vida loca|1999
 verbena|King África|La bomba|2000
 verbena|Estopa|Vino tinto|2001
-verbena|Las Ketchup|Aserejé|2002
+verbena|Las Ketchup|Aserejé|2002|1387977051
 verbena|David Bisbal|Ave María|2002
 verbena|Chayanne|Torero|2002
 verbena|La Oreja de Van Gogh|Rosas|2003
-verbena|Fito & Fitipaldis|Soldadito marinero|2003
+verbena|Fito & Fitipaldis|Soldadito marinero|2003|72167557
 verbena|Juanes|La camisa negra|2004
 verbena|Daddy Yankee|Gasolina|2004
 verbena|El Canto del Loco|Zapatillas|2005
@@ -211,8 +209,8 @@ verbena|Enrique Iglesias|Bailando|2014
 verbena|Rosalía|Malamente|2018
 verbena|Aitana|Lo malo|2018
 verbena|C. Tangana|Tú me dejaste de querer|2020
-verbena|Rosalía|Despechá|2022
-verbena|Quevedo|Quédate|2022
+verbena|Rosalía|Con altura|2019
+verbena|Bizarrap & Quevedo|Quédate|2022|1632746802
 verbena|Chanel|SloMo|2021
 verbena|Shakira|Shakira: Bzrp Music Sessions, Vol. 53|2023
 cine|Audrey Hepburn|Moon River|1961
@@ -228,12 +226,12 @@ cine|Simon & Garfunkel|Mrs. Robinson|1968
 cine|B.J. Thomas|Raindrops Keep Fallin' on My Head|1969
 cine|Stealers Wheel|Stuck in the Middle with You|1972
 cine|Paul McCartney & Wings|Live and Let Die|1973
-cine|John Williams|Star Wars Main Title|1977
+cine|John Williams|Star Wars Main Title|1977|1375814284
 cine|Bee Gees|Stayin' Alive|1977
 cine|John Travolta|You're the One That I Want|1978
 cine|Irene Cara|Fame|1980
 cine|John Williams|The Imperial March|1980
-cine|John Williams|The Raiders March|1981
+cine|John Williams|Raiders March|1981
 cine|Vangelis|Chariots of Fire|1981
 cine|Survivor|Eye of the Tiger|1982
 cine|Irene Cara|Flashdance... What a Feeling|1983
@@ -277,7 +275,7 @@ guateque|Massiel|La, la, la|1968
 guateque|Karina|Las flechas del amor|1968
 guateque|The Beatles|Hey Jude|1968
 guateque|Elvis Presley|Suspicious Minds|1969
-guateque|The Jackson 5|I Want You Back|1969
+guateque|Jackson 5|I Want You Back|1969
 guateque|Fórmula V|Cuéntame|1969
 guateque|Los Diablos|Un rayo de sol|1970
 guateque|Joan Manuel Serrat|Mediterráneo|1971

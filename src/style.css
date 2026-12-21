@@ -81,7 +81,7 @@ svg { display: block; }
 .add { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; font-weight: 700; }
 .add .icon { box-sizing: content-box; padding: 1.2rem; border-radius: 50%; border: 3px dashed var(--tinta); }
 .hint { margin-top: 0.6rem; }
-.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.1rem 1.4rem; }
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1.1rem 1.4rem; }
 .theme { display: grid; justify-items: start; align-content: start; text-align: left; font-size: 0.95rem; line-height: 1.25; }
 .theme .cover { width: 100%; aspect-ratio: 2; border-radius: 0.3rem; margin-bottom: 0.6rem; opacity: 0.45; transition: opacity 0.15s, rotate 0.25s var(--press); }
 .theme strong { font-family: var(--display); font-weight: 400; font-size: 1.25rem; }
@@ -170,7 +170,7 @@ svg { display: block; }
 /* Prestatge: la línia del temps */
 .shelf {
   --slot: 2.25rem;
-  --card: clamp(5rem, calc((100vw - 1.5rem - (var(--n) + 1) * var(--slot)) / var(--n) - 0.4rem), 8.75rem);
+  --card: clamp(4.6rem, calc((100vw - 1.5rem - (var(--n) + 1) * var(--slot)) / var(--n) - 0.4rem), 8.75rem);
   display: flex; align-items: stretch; overflow-x: auto; scrollbar-width: none;
   padding: 1.25rem 0.75rem calc(1.25rem + env(safe-area-inset-bottom));
   background: linear-gradient(var(--mostassa) 0 0.6rem, var(--ampolla) 0.6rem);
@@ -220,10 +220,10 @@ svg { display: block; }
 /* Tauleta vertical i mòbil */
 @media (max-width: 900px), (orientation: portrait) {
   .setup { display: block; }
-  .intro { position: relative; height: 19rem; justify-content: flex-end; padding: 1.5rem clamp(1.25rem, 6vw, 3.5rem); }
+  .intro { position: relative; height: 19rem; justify-content: flex-end; padding: 1.5rem clamp(1.25rem, 6vw, 3.5rem) clamp(1.5rem, 9vw, 4.5rem); }
   .intro .big-record { height: auto; width: max(240vw, 46rem); right: auto; left: 50%; translate: -50%; top: auto; bottom: 0; }
   .intro .big-record::after { display: none; }
-  .intro > :not(.big-record) { align-self: flex-start; }
+  .intro > :not(.big-record) { align-self: flex-start; width: 100%; }
   .intro p { max-width: none; }
   .options { padding: 2rem clamp(1.25rem, 6vw, 3.5rem) 0; margin: auto; gap: 2rem; }
 }
