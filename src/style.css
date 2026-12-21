@@ -14,9 +14,9 @@
   --press: cubic-bezier(0.3, 0.7, 0.4, 1.3);
   --out: cubic-bezier(0.23, 1, 0.32, 1);
   --in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  /* Gra fi, per treure el to de plàstic a les superfícies grans. */
+  /* Fine grain, so large surfaces don't look like plastic. */
   --gra: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .02 0 0 0 0 .1 0 0 0 1.6 -.72'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
-  /* Reflex del vinil: la llum no gira, només el disc. */
+  /* Vinyl reflection: the light stays still, only the record turns. */
   --reflex: conic-gradient(from 24deg, transparent 0 5%, #ffffff14 8%, #ffffff40 11.5%, #ffffff14 15%, transparent 19% 54%, #ffffff10 58%, #ffffff30 61.5%, #ffffff10 65%, transparent 69%);
   color: var(--tinta);
   background: var(--rosa);
@@ -50,7 +50,7 @@ svg { display: block; }
 }
 .key-main { --face: var(--uva); --edge: var(--tinta); color: #fff; }
 .key-small { min-height: 2.75rem; padding: 0.35rem 1rem; border-radius: 0.7rem; box-shadow: 0 4px 0 var(--edge); color: var(--tinta); }
-/* Encaixada: queda a mig baixar mentre és activa. */
+/* Latched: stays half pressed while active. */
 .key.latched, .goal input:checked + .key { translate: 0 4px; box-shadow: 0 2px 0 var(--edge), inset 0 2px 0 #2a124526; }
 @media (hover: hover) and (pointer: fine) {
   .key:hover:not(:disabled, .latched) { background: color-mix(in srgb, var(--face) 90%, var(--edge)); }
@@ -136,11 +136,11 @@ svg { display: block; }
 .deck { position: relative; width: min(100%, 118cqh, 33rem); aspect-ratio: 1.24; border-radius: 1.4rem; background: linear-gradient(160deg, #ff6a4f, var(--tomaquet) 38%, #e23a27); box-shadow: inset 0 2px 0 #ffffff59, inset 0 -2px 0 #8f1d1240, 0 10px 0 #b32a1b, 0 18px 22px -6px #2a124559; container-type: inline-size; }
 .deck::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--gra); opacity: 0.3; pointer-events: none; }
 .platter { position: absolute; left: 4.5%; top: 5.5%; height: 89%; aspect-ratio: 1; border-radius: 50%; }
-/* Clot on encaixa el plat. */
+/* Recess the platter sits in. */
 .platter::before { content: ''; position: absolute; inset: -1.8%; border-radius: 50%; background: linear-gradient(#a32517, #cf3a29); box-shadow: 0 1px 0 #ffffff40; }
 .platter:focus-visible { outline: 0; }
 .platter:focus-visible::before { box-shadow: 0 0 0 4px #fff; }
-/* Vora metàl·lica amb els punts d'estroboscopi. */
+/* Metal rim with the strobe dots. */
 .vinyl { position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(var(--tinta) 0 1.2deg, var(--metall) 1.2deg 4deg); }
 .vinyl .grooves { inset: 1.8%; box-shadow: 0 0 0 1.5px var(--metall-fosc); }
 .platter .sheen { inset: 1.8%; -webkit-mask: radial-gradient(closest-side, transparent 39%, #000 39.5%); mask: radial-gradient(closest-side, transparent 39%, #000 39.5%); }
@@ -277,7 +277,7 @@ svg { display: block; }
 /* Tauleta vertical i mòbil */
 @media (max-width: 900px), (orientation: portrait) {
   .setup { display: block; }
-  /* La vora del disc puja un 11% de l'amplada als costats: el text ha de quedar per sobre. */
+  /* The record's edge rises by 11% of the width at the sides: the text has to stay above it. */
   .intro { position: relative; height: auto; min-height: 19rem; justify-content: flex-end; padding: 1.5rem clamp(1.25rem, 6vw, 3.5rem) calc(11vw + 1rem); }
   .intro .big-record { height: auto; width: max(240vw, 46rem); right: auto; left: 50%; translate: -50%; top: auto; bottom: 0; }
   .intro .big-record::after { display: none; }
@@ -314,11 +314,11 @@ svg { display: block; }
   .phase-contest .panel h1 { font-size: min(1.9rem, 6.4vw); }
   .scores li:not([aria-current]) { column-gap: 0.35rem; padding-right: 0.4rem; }
 }
-/* Mòbil vertical: el text i els botons tenen prioritat i el tocadiscos s'adapta a l'alçada que queda. */
+/* Portrait phones: text and buttons come first, and the turntable adapts to the height that is left. */
 @media (max-width: 600px) and (orientation: portrait) {
   .stage { grid-template-rows: minmax(5rem, 1fr) auto; align-content: stretch; gap: 1.4rem; padding-block: 0.75rem 0.6rem; overflow: hidden auto; }
   .deck { width: auto; height: min(100%, 64cqw); }
-  /* En girar la funda, caràtula i tocadiscos van de costat i el text fa servir tota l'amplada. */
+  /* On reveal, cover and turntable sit side by side and the text uses the full width. */
   .phase-reveal .stage { --pair: min(var(--pair-max, 17dvh), 10rem, (100vw - 3.5rem) / 2.24); grid-template-rows: auto; align-content: safe center; }
   .phase-reveal .deck, .reveal { grid-area: 1 / 1; align-self: start; }
   .phase-reveal .deck { height: var(--pair); justify-self: end; z-index: 1; }
@@ -406,7 +406,7 @@ svg { display: block; }
   .callers { font-size: 0.8rem; }
   .stage .key:not(.key-play) { min-height: 2.25rem; }
 }
-/* Poc espai: quan hi ha un botó principal (confirmar o canviar de cançó), ocupa el lloc de la funda. */
+/* Tight space: when there is a main button (confirm or change song), it takes the sleeve's place. */
 @media (max-width: 600px), (max-height: 560px) and (orientation: landscape) {
   .hand:has(.key-main) .loose { display: none; }
   .hand:has(.key-main) .moves { grid-template-columns: 1fr 1fr; }

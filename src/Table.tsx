@@ -160,7 +160,7 @@ function Deck({ playing, progress, toggle, failed, t }: ReturnType<typeof useAud
   )
 }
 
-/** Motor del plat: agafa velocitat i frena a poc a poc, com un de debò. */
+/** Platter motor: speeds up and slows down gradually, like a real one. */
 function useMotor(ref: React.RefObject<HTMLElement | null>, on: boolean) {
   const motor = useRef<Animation>(null)
   useEffect(() => {

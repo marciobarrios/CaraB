@@ -21,7 +21,7 @@ export function useAudio(id: number) {
     const on = {
       play: () => setPlaying(true),
       pause: () => setPlaying(false),
-      // En acabar, el braç torna al seu lloc.
+      // When the clip ends, the arm goes back to its rest.
       ended: () => { setPlaying(false); setProgress(0) },
       timeupdate: () => setProgress(audio.duration ? audio.currentTime / audio.duration : 0),
       error: async () => {

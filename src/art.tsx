@@ -33,7 +33,7 @@ export const Icon = ({ name }: { name: 'play' | 'pause' | 'plus' | 'cross' | 'ch
   </svg>
 )
 
-/** Galeta del disc. El text és decoratiu i gira amb el plat. */
+/** Record label. The text is decorative and turns with the platter. */
 export const Label = () => (
   <svg className="label" viewBox="0 0 100 100" aria-hidden="true">
     <circle className="paper" cx="50" cy="50" r="50" />
@@ -44,7 +44,7 @@ export const Label = () => (
   </svg>
 )
 
-/** Braç: la base és fixa; `reach` el porta al disc i `track` el fa avançar amb la cançó. */
+/** Tonearm: the base is fixed; `reach` brings it to the record and `track` moves it along with the song. */
 export const Arm = ({ down, progress }: { down: boolean; progress: number }) => (
   <svg className="arm" viewBox="0 0 60 200" aria-hidden="true">
     <circle className="base" cx="30" cy="28" r="24" /><circle className="base-top" cx="30" cy="28" r="18" />
