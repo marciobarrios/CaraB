@@ -6,6 +6,7 @@ const ca = {
   tagline: 'Escolta la cançó i posa-la al seu any.',
   who: 'Qui juga?',
   playerName: (n: number) => `Nom del jugador ${n}`,
+  name: 'Nom',
   add: 'Afegeix',
   remove: (n: string) => `Treu ${n}`,
   look: (n: string) => `Canvia l'avatar de ${n || 'aquest jugador'}`,
@@ -66,6 +67,7 @@ const ca = {
 const es: typeof ca = {
   tagline: 'Escucha la canción y ponla en su año.',
   who: '¿Quién juega?',
+  name: 'Nombre',
   playerName: (n) => `Nombre del jugador ${n}`,
   add: 'Añadir',
   remove: (n) => `Quitar a ${n}`,

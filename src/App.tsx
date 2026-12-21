@@ -23,13 +23,13 @@ function savedGame() {
 const DEFAULTS: Settings = { players: [{ name: '', look: 0 }, { name: '', look: 0 }], themes: ['temazos', 'catala'], target: 7 }
 
 export function App() {
-  const [lang, setLang] = useState<Lang>(() => read('carab.lang') ?? 'ca')
+  const [lang, setLang] = useState<Lang>(() => read('carab.idioma') ?? 'es')
   const [settings, setSettings] = useState<Settings>(() => read('carab.settings') ?? DEFAULTS)
   const [game, setGame] = useState<Game | null>(savedGame)
   const [open, setOpen] = useState(false)
   const t = TEXT[lang]
 
-  useEffect(() => { write('carab.lang', lang); document.documentElement.lang = lang }, [lang])
+  useEffect(() => { document.documentElement.lang = lang }, [lang])
   useEffect(() => write('carab.settings', settings), [settings])
   useEffect(() => write('carab.game', game), [game])
 
@@ -53,7 +53,7 @@ export function App() {
   if (game && open && game.phase === 'over') return <Over game={game} t={t} onAgain={() => { setOpen(false); setGame(null) }} />
   if (game && open) return <Table game={game} send={send} t={t} onLeave={() => setOpen(false)} />
   return (
-    <Setup settings={settings} onChange={setSettings} onStart={start} t={t} lang={lang} onLang={setLang}
+    <Setup settings={settings} onChange={setSettings} onStart={start} t={t} lang={lang} onLang={(l) => { setLang(l); write('carab.idioma', l) }}
       onResume={game && game.phase !== 'over' ? () => setOpen(true) : undefined} />
   )
 }

@@ -54,7 +54,7 @@ export function Setup({ settings, onChange, onStart, onResume, t, lang, onLang }
                 <button type="button" className="face" aria-label={t.look(p.name)} onClick={() => edit(i, { look: p.look + 1 })}>
                   <Avatar name={p.name || `${i}`} look={p.look} size={64} />
                 </button>
-                <input value={p.name} maxLength={14} autoComplete="off" enterKeyHint="next" aria-label={t.playerName(i + 1)} placeholder={t.playerName(i + 1)} onChange={(e) => edit(i, { name: e.target.value })} />
+                <input value={p.name} maxLength={14} autoComplete="off" enterKeyHint="next" aria-label={t.playerName(i + 1)} placeholder={t.name} onChange={(e) => edit(i, { name: e.target.value })} />
                 {players.length > 1 && (
                   <button type="button" className="mini" aria-label={t.remove(p.name || t.playerName(i + 1))} onClick={() => set({ players: players.filter((_, j) => j !== i) })}><Icon name="cross" /></button>
                 )}
