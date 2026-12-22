@@ -173,7 +173,7 @@ svg { display: block; }
 .arm .shell { fill: var(--metall); }
 .arm .cartridge { fill: var(--mostassa); }
 .lamp { position: absolute; left: 74.5%; bottom: 7%; width: 2.4%; aspect-ratio: 1; border-radius: 50%; background: #7d1a10; box-shadow: 0 1px 0 #ffffff40; transition: background 0.2s, box-shadow 0.2s; }
-.lamp.lit { background: #ffe9a8; box-shadow: 0 0 0 2px #ffb81c80, 0 0 12px 3px #ffd35c; }
+.lamp.lit { background: #ffe9a8; box-shadow: 0 0 0 min(2px, 0.8cqw) #ffb81c80, 0 0 min(12px, 4.6cqw) min(3px, 1.2cqw) #ffd35c; }
 .key-play { position: absolute; right: 4%; bottom: 6%; width: 17%; min-height: 0; aspect-ratio: 1.15; padding: 0; --face: var(--mostassa); --edge: var(--vora-mostassa); font-size: min(1.3rem, 6cqw); }
 
 .panel, .told { display: grid; justify-items: start; gap: 0.9rem; width: 100%; max-width: 32rem; }
@@ -318,7 +318,7 @@ svg { display: block; }
   .moves { flex: 1; gap: 0.75rem; }
   .panel > .key-main { justify-self: stretch; margin-bottom: 6px; }
   .loose { width: 6.75rem; }
-  .key { padding-inline: 1rem; }
+  .key:where(:not(.key-play)) { padding-inline: 1rem; }
   .themes { grid-template-columns: 1fr 1fr; }
   .go { position: static; }
   .shelf { --slot: 2.75rem; --card: 6rem; }
