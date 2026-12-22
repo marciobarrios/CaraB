@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { Arm, Avatar, Cover, Icon, Label, Pick } from './art'
 import { type Action, BUY_COST, type Game, MAX_PICKS, challengers } from './game'
+import { holdPage } from './holdPage'
 import type { Text } from './i18n'
 import { openSheet } from './sheet'
 import { song } from './songs'
@@ -13,6 +14,7 @@ export function Table({ game, send, t, onLeave }: Props) {
   const me = players[turn]
   const audio = useAudio(current)
   const [rival, setRival] = useState<number | null>(null)
+  const table = useRef<HTMLElement>(null)
   const leave = useRef<HTMLDialogElement>(null)
   const shelf = useRef<HTMLOListElement>(null)
   const scores = useRef<HTMLUListElement>(null)
@@ -20,6 +22,10 @@ export function Table({ game, send, t, onLeave }: Props) {
   const available = challengers(game)
   const track = song(current)
 
+  // Safari on iPhone does this with overscroll-behavior, in style.css.
+  useEffect(() => {
+    if (/iPhone/.test(navigator.userAgent) && !document.documentElement.classList.contains('iphone-safari')) return holdPage(table.current!)
+  }, [])
   useEffect(() => { if (phase === 'reveal') jingle(winner !== null) }, [phase, winner])
   useEffect(() => setRival(null), [phase, current])
   // En pantalles petites, porta a la vista el forat triat o el disc nou.
@@ -41,7 +47,7 @@ export function Table({ game, send, t, onLeave }: Props) {
   const ending = players.some((p) => p.line.length >= game.target) || !game.deck.length
 
   return (
-    <main className={`table phase-${phase}`}>
+    <main className={`table phase-${phase}`} ref={table}>
       <header className="bar">
         <ul className="scores" ref={scores}>
           {players.map((p, i) => (
