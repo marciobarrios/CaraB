@@ -194,6 +194,14 @@ svg { display: block; }
 .loose, .ghost { width: clamp(7rem, 25cqh, 10.5rem); font-size: clamp(1rem, 3.6cqh, 1.5rem); box-shadow: 0 6px 0 var(--vora-clara); }
 .loose { flex: none; cursor: grab; touch-action: none; rotate: -4deg; transition: rotate 0.2s var(--press), opacity 0.15s; }
 .loose:hover { rotate: 0deg; }
+/* Lifts, sways and drops back. It never goes below its place: the stage would clip it on phones. */
+.loose.hint { animation: beckon 4.5s 1.2s ease-in-out infinite; }
+@keyframes beckon {
+  0%, 20%, 100% { translate: 0; rotate: -4deg; scale: 1; }
+  5% { translate: 0 -0.8rem; rotate: -9deg; scale: 1.05; }
+  10% { translate: 0.35rem -0.8rem; rotate: 3deg; scale: 1.05; }
+  15% { translate: 0 -0.5rem; rotate: -7deg; scale: 1.03; }
+}
 .loose.lifted, .loose.gone { opacity: 0.35; }
 .ghost { position: fixed; left: 0; top: 0; width: 8rem; font-size: 1.2rem; margin: -4rem 0 0 -4rem; rotate: 5deg; pointer-events: none; z-index: 5; }
 .callers { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 5.5rem); gap: 0.75rem; width: 100%; margin-block: 0.25rem 0.5rem; }
@@ -264,6 +272,8 @@ svg { display: block; }
 .shelf .disc :focus-visible { outline-color: var(--tinta); }
 .claim { width: 6.5rem; margin-inline: 0.3rem; position: relative; align-self: center; font-size: 1.05rem; }
 .claim .avatar { position: absolute; right: 0.3rem; bottom: 0.3rem; box-shadow: 0 0 0 3px #fff; }
+.claim.movable { cursor: grab; touch-action: none; transition: opacity 0.15s; }
+.claim.lifted { opacity: 0.35; }
 .bet { height: 6.5rem; display: grid; place-items: center; }
 .bet .pick { width: 5.2rem; height: 5.7rem; fill: var(--mostassa); }
 
@@ -388,9 +398,10 @@ svg { display: block; }
   .scores .avatar { width: 34px; height: 34px; }
   .loose { width: 5.75rem; }
 }
-/* Safari on iPhone already leaves a green gap between the page and its toolbar, so the shelf adds almost none. */
+/* Safari on iPhone already leaves a green gap between the page and its toolbar, so the shelf only adds room for
+ * the 4px ring of a new record, above the strip at the very bottom. */
 @media (max-width: 600px) and (orientation: portrait) {
-  .iphone-safari .shelf { padding-bottom: calc(0.2rem + env(safe-area-inset-bottom)); }
+  .iphone-safari .shelf { padding-bottom: calc(0.4rem + env(safe-area-inset-bottom)); }
 }
 @media (max-height: 560px) and (orientation: landscape) {
   .bar { padding-top: calc(0.4rem + env(safe-area-inset-top)); }

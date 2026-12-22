@@ -21,6 +21,10 @@ export function Table({ game, send, t, onLeave }: Props) {
   const shelf = useRef<HTMLOListElement>(null)
   const scores = useRef<HTMLUListElement>(null)
   const { drag, hover, handlers } = useSleeveDrag(shelf, phase === 'listen', `${current}/${phase}/${slot}`, (s) => send({ type: 'place', slot: s }))
+  // The sleeve shows that it can be dragged until each player has touched it or placed it once.
+  const [learned, setLearned] = useState<number[]>([])
+  const learn = () => setLearned((l) => (l.includes(turn) ? l : [...l, turn]))
+  useEffect(() => { if (slot !== null) learn() }, [slot])
   const available = challengers(game)
   const track = song(current)
 
@@ -101,7 +105,7 @@ export function Table({ game, send, t, onLeave }: Props) {
             <h1>{t.turn(me.name)}</h1>
             <p>{audio.failed ? t.audioError : slot === null ? t.listen : t.placed}</p>
             <div className="hand">
-              <div className={`sleeve blank loose${drag ? ' lifted' : ''}${slot !== null ? ' gone' : ''}`} role="img" aria-label={t.sleeve} {...handlers}><span>B</span></div>
+              <div className={`sleeve blank loose${drag ? ' lifted' : ''}${slot !== null ? ' gone' : learned.includes(turn) ? '' : ' hint'}`} role="img" aria-label={t.sleeve} {...handlers} onPointerDownCapture={learn}><span>B</span></div>
               <div className="moves">
                 {audio.failed && <button type="button" className="key key-main" onClick={() => send({ type: 'swap' })}>{t.swap}</button>}
                 {slot !== null && <button type="button" className="key key-main" onClick={() => send({ type: 'confirm' })}>{t.confirm}</button>}
@@ -119,7 +123,7 @@ export function Table({ game, send, t, onLeave }: Props) {
             {phase !== 'reveal' && (
               <li className="gap" data-slot={i} data-focus={slot === i || undefined}>
                 {taken(i) ? (
-                  <Claim blank={slot === i} by={slot === i ? me : players[rivals.find((r) => r.slot === i)!.player]} />
+                  <Claim blank={slot === i} by={slot === i ? me : players[rivals.find((r) => r.slot === i)!.player]} lifted={drag !== null} handlers={slot === i && phase === 'listen' ? handlers : undefined} />
                 ) : (
                   <button type="button" className={hover === i ? 'slot hot' : 'slot'} disabled={!picking} aria-label={t.slot(i + 1)} onClick={() => choose(i)}><Icon name="plus" /></button>
                 )}
@@ -162,8 +166,11 @@ export function Table({ game, send, t, onLeave }: Props) {
   )
 }
 
-function Claim({ by, blank }: { by: { name: string; look: number }; blank: boolean }) {
-  return <div className={blank ? 'claim sleeve blank' : 'claim bet'}>{blank ? <span>B</span> : <Pick />}<Avatar name={by.name} look={by.look} size={40} /></div>
+type Handlers = ReturnType<typeof useSleeveDrag>['handlers']
+
+/** The sleeve of whose turn it is, or a rival's bet. With `handlers`, the sleeve can still be dragged to another gap. */
+function Claim({ by, blank, lifted, handlers }: { by: { name: string; look: number }; blank: boolean; lifted: boolean; handlers?: Handlers }) {
+  return <div className={`${blank ? 'claim sleeve blank' : 'claim bet'}${handlers ? ' movable' : ''}${handlers && lifted ? ' lifted' : ''}`} {...handlers}>{blank ? <span>B</span> : <Pick />}<Avatar name={by.name} look={by.look} size={40} /></div>
 }
 
 /** Plat, disc i braç. El braç avança cap al centre a mesura que passa la cançó. */
@@ -215,6 +222,8 @@ function useSleeveDrag(shelf: React.RefObject<HTMLOListElement | null>, enabled:
   const [drag, setDrag] = useState<{ x: number; y: number } | null>(null)
   const [hover, setHover] = useState<number | null>(null)
   const point = useRef<{ x: number; y: number } | null>(null)
+  /** False until the finger moves: a tap on a sleeve near the edge must not scroll the shelf or place it. */
+  const moved = useRef(false)
   const live = useRef<AbortController>(null)
 
   const nearest = () => {
@@ -235,7 +244,7 @@ function useSleeveDrag(shelf: React.RefObject<HTMLOListElement | null>, enabled:
     if (!dragging) return
     let frame = requestAnimationFrame(function tick() {
       const el = shelf.current
-      if (el && point.current) {
+      if (el && point.current && moved.current) {
         const { x } = point.current
         if (nearest() !== null) el.scrollLeft += x < 60 ? -9 : x > innerWidth - 60 ? 9 : 0
         setHover(nearest())
@@ -254,8 +263,11 @@ function useSleeveDrag(shelf: React.RefObject<HTMLOListElement | null>, enabled:
       stop()
       e.currentTarget.setPointerCapture(e.pointerId)
       const id = e.pointerId
+      const from = { x: e.clientX, y: e.clientY }
+      moved.current = false
       const move = (at: { clientX: number; clientY: number }) => {
         point.current = { x: at.clientX, y: at.clientY }
+        moved.current ||= Math.hypot(at.clientX - from.x, at.clientY - from.y) > 6
         setDrag(point.current)
       }
       move(e)
@@ -265,7 +277,7 @@ function useSleeveDrag(shelf: React.RefObject<HTMLOListElement | null>, enabled:
         window.addEventListener(type, (ev) => { if (ev.pointerId === id) run(ev) }, { signal })
       on('pointermove', move)
       on('pointerup', () => {
-        const s = nearest()
+        const s = moved.current ? nearest() : null
         stop()
         if (s !== null) onDrop(s)
       })
