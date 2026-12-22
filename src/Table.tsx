@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import { Arm, Avatar, Cover, Icon, Label, Pick } from './art'
 import { type Action, BUY_COST, type Game, MAX_PICKS, challengers } from './game'
 import type { Text } from './i18n'
+import { openSheet } from './sheet'
 import { song } from './songs'
 import { jingle, useAudio } from './useAudio'
 
@@ -52,7 +53,7 @@ export function Table({ game, send, t, onLeave }: Props) {
             </li>
           ))}
         </ul>
-        <button type="button" className="mini" aria-label={t.leave} onClick={() => leave.current?.showModal()}><Icon name="cross" /></button>
+        <button type="button" className="mini" aria-label={t.leave} onClick={() => openSheet(leave.current)}><Icon name="cross" /></button>
       </header>
 
       <section className="stage">
@@ -127,7 +128,7 @@ export function Table({ game, send, t, onLeave }: Props) {
 
       {drag && <div className="sleeve blank ghost" aria-hidden="true" style={{ translate: `${drag.x}px ${drag.y}px` }}><span>B</span></div>}
 
-      <dialog ref={leave} className="sheet">
+      <dialog ref={leave} className="sheet" tabIndex={-1} aria-label={t.leaveTitle}>
         <h2>{t.leaveTitle}</h2>
         <p>{t.leaveBody}</p>
         <div className="row">

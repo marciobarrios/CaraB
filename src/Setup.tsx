@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Avatar, Cover, Icon } from './art'
 import type { Lang, Text } from './i18n'
 import { THEMES, type Theme, songsIn } from './songs'
+import { openSheet } from './sheet'
 
 export type Settings = { players: { name: string; look: number }[]; themes: Theme[]; target: number }
 type Props = {
@@ -40,7 +41,7 @@ export function Setup({ settings, onChange, onStart, onResume, t, lang, onLang }
         <h1>Cara B</h1>
         <p>{t.tagline}</p>
         <div className="intro-links">
-          <button type="button" className="key key-small" onClick={() => rules.current?.showModal()}>{t.rules}</button>
+          <button type="button" className="key key-small" onClick={() => openSheet(rules.current)}>{t.rules}</button>
           <button type="button" className="key key-small" lang={lang === 'ca' ? 'es' : 'ca'} onClick={() => onLang(lang === 'ca' ? 'es' : 'ca')}>{lang === 'ca' ? 'Castellano' : 'Català'}</button>
         </div>
       </header>
@@ -98,7 +99,7 @@ export function Setup({ settings, onChange, onStart, onResume, t, lang, onLang }
         </div>
       </form>
 
-      <dialog ref={rules} className="sheet">
+      <dialog ref={rules} className="sheet" tabIndex={-1} aria-label={t.rules}>
         <h2>{t.rules}</h2>
         <ol>{t.ruleList.map((r) => <li key={r}>{r}</li>)}</ol>
         <button type="button" className="key key-main" onClick={() => rules.current?.close()}>{t.close}</button>

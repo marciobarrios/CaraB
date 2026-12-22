@@ -43,19 +43,28 @@ svg { display: block; }
 .key {
   --face: #fff;
   --edge: var(--vora-clara);
+  --depth: 6px;
+  --round: 0.8rem;
+  position: relative;
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
-  min-height: 3.25rem; padding: 0.5rem 1.25rem; border-radius: 0.8rem;
-  background: var(--face); box-shadow: 0 6px 0 var(--edge); font-weight: 700; line-height: 1.15;
+  min-height: 3.25rem; padding: 0.5rem 1.25rem; border-radius: var(--round);
+  background: var(--face); box-shadow: 0 var(--depth) 0 var(--edge); font-weight: 700; line-height: 1.15;
   transition: translate 0.14s var(--press), box-shadow 0.14s var(--press);
 }
 .key-main { --face: var(--uva); --edge: var(--tinta); color: #fff; }
-.key-small { min-height: 2.75rem; padding: 0.35rem 1rem; border-radius: 0.7rem; box-shadow: 0 4px 0 var(--edge); color: var(--tinta); }
+.key-small { min-height: 2.75rem; padding: 0.35rem 1rem; --round: 0.7rem; --depth: 4px; color: var(--tinta); }
 /* Latched: stays half pressed while active. */
-.key.latched, .goal input:checked + .key { translate: 0 4px; box-shadow: 0 2px 0 var(--edge), inset 0 2px 0 #2a124526; }
+.key.latched, .goal input:checked + .key { translate: 0 4px; --depth: 2px; box-shadow: 0 var(--depth) 0 var(--edge), inset 0 2px 0 #2a124526; }
 @media (hover: hover) and (pointer: fine) {
   .key:hover:not(:disabled, .latched) { background: color-mix(in srgb, var(--face) 90%, var(--edge)); }
 }
-.goal input:active + .key, .key:active:not(:disabled) { translate: 0 5px; box-shadow: 0 1px 0 var(--edge); }
+.goal input:active + .key, .key:active:not(:disabled) { translate: 0 5px; --depth: 1px; box-shadow: 0 var(--depth) 0 var(--edge); }
+/* The focus ring goes around the edge too: a plain outline would run over it. */
+.key:focus-visible, .goal input:focus-visible + .key { outline: 0; }
+.key:focus-visible::after, .goal input:focus-visible + .key::after {
+  content: ''; position: absolute; inset: -6px -6px calc(-6px - var(--depth)); pointer-events: none;
+  border: 3px solid var(--ring, var(--tinta)); border-radius: calc(var(--round) + 6px);
+}
 .key:disabled { background: transparent; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tinta) 30%, transparent); color: color-mix(in srgb, var(--tinta) 68%, transparent); }
 .key:disabled .pick { fill: currentColor; }
 .cost { display: inline-flex; align-items: center; gap: 0.2rem; }
@@ -84,6 +93,7 @@ svg { display: block; }
 .intro h1 { font-size: clamp(4.5rem, 8.4vw, 6.1rem); line-height: 0.9; white-space: nowrap; }
 .intro p { font-size: 1.25rem; font-weight: 600; text-wrap: balance; }
 .intro-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+.intro { --ring: #fff; }
 .intro :focus-visible { outline-color: #fff; }
 .options { padding: 2rem clamp(1.25rem, 4vw, 3.5rem) 0 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; align-content: center; max-width: 52rem; }
 .options h2, .goal legend { font-size: 1.75rem; margin-bottom: 0.7rem; }
@@ -114,7 +124,6 @@ svg { display: block; }
 .goal input { position: absolute; inset: 0; z-index: 1; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
 .goal { padding-bottom: 6px; }
 .goal input:checked + .key { --face: var(--mostassa); --edge: var(--vora-mostassa); }
-.goal input:focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 3px; }
 .go { position: sticky; bottom: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; margin-inline: -0.75rem; padding: 1rem 0.75rem calc(1.4rem + env(safe-area-inset-bottom)); background: var(--rosa); }
 .go .key { font-size: 1.2rem; min-height: 3.75rem; padding-inline: 1.75rem; }
 .error { font-weight: 700; }
@@ -268,7 +277,11 @@ svg { display: block; }
 @starting-style { .sheet[open] { translate: 0 1rem; opacity: 0; } .sheet[open]::backdrop { opacity: 0; } }
 .sheet h2 { font-size: 1.9rem; margin-bottom: 1rem; }
 .sheet ol { list-style: decimal; padding-left: 1.4rem; display: grid; gap: 0.7rem; }
+.sheet:focus-visible { outline: 0; }
 .sheet .key { margin-top: 1.5rem; }
+/* White on white: the key needs an outline of its own. */
+.sheet .key:not(.key-main) { border: 2px solid var(--edge); }
+.sheet .key:not(.key-main)::after { margin: -2px; }
 .panel > *, .told > *, .over > h1, .over > p { animation: rise 0.3s var(--out) both; }
 .told > * { animation-delay: 0.3s; }
 @keyframes rise { from { translate: 0 0.6rem; opacity: 0; } }
