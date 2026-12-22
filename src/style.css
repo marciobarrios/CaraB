@@ -5,9 +5,10 @@
   --mostassa: #ffb81c;
   --ampolla: #0b6b55;
   --ampolla-fosc: #075140;
-  --uva: #5b2c94;
+  --uva: #7a45c4;
   --vora-clara: #c9a5c0;
   --vora-mostassa: #a86e00;
+  --vora-uva: #3d1c69;
   --metall: #f6eef3;
   --metall-fosc: #b9a9c0;
   --display: 'Shrikhand', Georgia, serif;
@@ -51,7 +52,7 @@ svg { display: block; }
   background: var(--face); box-shadow: 0 var(--depth) 0 var(--edge); font-weight: 700; line-height: 1.15;
   transition: translate 0.14s var(--press), box-shadow 0.14s var(--press);
 }
-.key-main { --face: var(--uva); --edge: var(--tinta); color: #fff; }
+.key-main { --face: var(--uva); --edge: var(--vora-uva); color: #fff; }
 .key-small { min-height: 2.75rem; padding: 0.35rem 1rem; --round: 0.7rem; --depth: 4px; color: var(--tinta); }
 /* Latched: stays half pressed while active. */
 .key.latched, .goal input:checked + .key { translate: 0 4px; --depth: 2px; box-shadow: 0 var(--depth) 0 var(--edge), inset 0 2px 0 #2a124526; }
@@ -70,6 +71,8 @@ svg { display: block; }
 .cost { display: inline-flex; align-items: center; gap: 0.2rem; }
 .mini { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; flex: none; }
 .mini .icon { width: 1.1rem; height: 1.1rem; }
+.bar .key.leave { flex: none; width: 2.75rem; min-height: 0; height: 2.75rem; padding: 0; --round: 50%; --depth: 4px; }
+.leave .icon { width: 1.1rem; height: 1.1rem; }
 
 /* Disc */
 .grooves {
@@ -173,7 +176,7 @@ svg { display: block; }
 .arm .shell { fill: var(--metall); }
 .arm .cartridge { fill: var(--mostassa); }
 .lamp { position: absolute; left: 74.5%; bottom: 7%; width: 2.4%; aspect-ratio: 1; border-radius: 50%; background: #7d1a10; box-shadow: 0 1px 0 #ffffff40; transition: background 0.2s, box-shadow 0.2s; }
-.lamp.lit { background: #ffe9a8; box-shadow: 0 0 0 2px #ffb81c80, 0 0 12px 3px #ffd35c; }
+.lamp.lit { background: #ffe9a8; box-shadow: 0 0 0 min(2px, 0.8cqw) #ffb81c80, 0 0 min(12px, 4.6cqw) min(3px, 1.2cqw) #ffd35c; }
 .key-play { position: absolute; right: 4%; bottom: 6%; width: 17%; min-height: 0; aspect-ratio: 1.15; padding: 0; --face: var(--mostassa); --edge: var(--vora-mostassa); font-size: min(1.3rem, 6cqw); }
 
 .panel, .told { display: grid; justify-items: start; gap: 0.9rem; width: 100%; max-width: 32rem; }
@@ -231,12 +234,19 @@ svg { display: block; }
   --card: clamp(4.6rem, calc((100vw - 1.5rem - (var(--n) + 1) * var(--slot)) / var(--n) - 0.4rem), 8.75rem);
   display: flex; align-items: stretch; overflow-x: auto; scrollbar-width: none;
   padding: 1.25rem 0.75rem calc(1.25rem + env(safe-area-inset-bottom));
-  background: linear-gradient(var(--mostassa) 0 0.6rem, var(--ampolla) 0.6rem);
-  padding-top: 1.85rem; min-height: 14.5rem;
+  border-top: 0.6rem solid var(--mostassa); background: var(--ampolla) padding-box;
+  padding-top: 1.25rem; min-height: 14.5rem;
 }
+/* Safari on iOS 26 paints the area behind its toolbar with the solid background-color of a sticky or fixed element at that edge. */
+.iphone-safari .shelf { position: sticky; bottom: 0; }
+/* The shelf can end a fraction of a pixel short of the screen edge, and the pink page would show as a thin line. */
+.iphone-safari .table::after { content: ''; position: fixed; inset: auto 0 -3px; height: 5px; background: var(--ampolla); }
+/* That area doesn't move with the page, so a bounce would show a gap. Only during a game: this also turns off pull-to-refresh. */
+.iphone-safari:has(.table) { overscroll-behavior: none; }
 .shelf > :first-child { margin-left: auto; }
 .shelf > :last-child { margin-right: auto; }
-.disc { flex: none; width: var(--card); background: #fff; border-radius: 0.3rem; overflow: hidden; display: flex; flex-direction: column; padding-bottom: 0.45rem; margin-inline: 0.2rem; container-type: inline-size; }
+.disc { flex: none; width: var(--card); background: #fff; border-radius: 0.3rem; overflow: hidden; display: flex; margin-inline: 0.2rem; container-type: inline-size; }
+.disc button { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-bottom: 0.45rem; text-align: left; line-height: inherit; }
 .disc .cover { flex: none; height: 4.5rem; aspect-ratio: auto; }
 .disc .year { font: 400 clamp(1.35rem, 29cqw, 1.9rem)/1 var(--display); padding: 0.45rem 0.45rem 0.2rem; }
 .disc .name, .disc .by { font-size: 0.85rem; line-height: 1.18; padding-inline: 0.5rem; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
@@ -251,6 +261,7 @@ svg { display: block; }
 .slot.hot .icon { scale: 1.25; background: var(--tomaquet); }
 .slot:disabled .icon { opacity: 0; }
 .shelf :focus-visible { outline-color: #fff; outline-offset: -3px; }
+.shelf .disc :focus-visible { outline-color: var(--tinta); }
 .claim { width: 6.5rem; margin-inline: 0.3rem; position: relative; align-self: center; font-size: 1.05rem; }
 .claim .avatar { position: absolute; right: 0.3rem; bottom: 0.3rem; box-shadow: 0 0 0 3px #fff; }
 .bet { height: 6.5rem; display: grid; place-items: center; }
@@ -279,6 +290,16 @@ svg { display: block; }
 .sheet ol { list-style: decimal; padding-left: 1.4rem; display: grid; gap: 0.7rem; }
 .sheet:focus-visible { outline: 0; }
 .sheet .key { margin-top: 1.5rem; }
+.album { width: 22rem; padding: 1.5rem; }
+.album[open] { display: grid; grid-auto-rows: max-content; gap: 1.25rem; }
+.album .sleeve { width: min(100%, 38dvh); }
+.album .front .year { font-size: 3rem; }
+.album h2 { margin-bottom: 0.4rem; overflow-wrap: anywhere; }
+@media (max-height: 560px) and (orientation: landscape) {
+  .album { width: 34rem; }
+  .album[open] { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .album .sleeve { width: 50dvh; }
+}
 /* White on white: the key needs an outline of its own. */
 .sheet .key:not(.key-main) { border: 2px solid var(--edge); }
 .sheet .key:not(.key-main)::after { margin: -2px; }
@@ -314,11 +335,11 @@ svg { display: block; }
   .moves { flex: 1; gap: 0.75rem; }
   .panel > .key-main { justify-self: stretch; margin-bottom: 6px; }
   .loose { width: 6.75rem; }
-  .key { padding-inline: 1rem; }
+  .key:where(:not(.key-play)) { padding-inline: 1rem; }
   .themes { grid-template-columns: 1fr 1fr; }
   .go { position: static; }
   .shelf { --slot: 2.75rem; --card: 6rem; }
-  .shelf { min-height: 0; padding-block: 1.5rem calc(0.9rem + env(safe-area-inset-bottom)); }
+  .shelf { min-height: 0; padding-block: 0.9rem calc(0.9rem + env(safe-area-inset-bottom)); }
   .disc { min-height: 8.75rem; }
   .disc .cover { height: 3.25rem; }
   .callers { gap: 0.6rem; font-size: 0.9rem; }
@@ -355,7 +376,7 @@ svg { display: block; }
   .verdict { padding-block: 0.15rem; }
   .callers .avatar { width: min(100%, 2.6rem); }
   .key:not(.key-play) { min-height: 2.9rem; }
-  .shelf { padding-block: 1.2rem calc(0.6rem + env(safe-area-inset-bottom)); }
+  .shelf { padding-block: 0.6rem calc(0.6rem + env(safe-area-inset-bottom)); }
   .disc { min-height: 0; }
   .disc .cover { height: 1.75rem; }
   .claim { width: 5rem; }
@@ -366,6 +387,10 @@ svg { display: block; }
   .disc .cover { display: none; }
   .scores .avatar { width: 34px; height: 34px; }
   .loose { width: 5.75rem; }
+}
+/* Safari on iPhone already leaves a green gap between the page and its toolbar, so the shelf adds almost none. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .iphone-safari .shelf { padding-bottom: calc(0.2rem + env(safe-area-inset-bottom)); }
 }
 @media (max-height: 560px) and (orientation: landscape) {
   .bar { padding-top: calc(0.4rem + env(safe-area-inset-top)); }
@@ -380,7 +405,7 @@ svg { display: block; }
   .stage .key:not(.key-play) { min-height: 2.4rem; padding-block: 0.25rem; }
   .moves { gap: 0.6rem; }
   .moves .key:not(.key-main) { min-height: 2.4rem; }
-  .shelf { min-height: 0; padding-block: 1.1rem calc(0.4rem + env(safe-area-inset-bottom)); }
+  .shelf { min-height: 0; padding-block: 0.5rem calc(0.4rem + env(safe-area-inset-bottom)); }
   .disc .cover, .disc .by { display: none; }
   .claim { width: 3.4rem; }
   .bet { height: 3.4rem; }

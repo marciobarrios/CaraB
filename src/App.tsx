@@ -26,12 +26,14 @@ export function App() {
   const [lang, setLang] = useState<Lang>(() => read('carab.idioma') ?? 'es')
   const [settings, setSettings] = useState<Settings>(() => read('carab.settings') ?? DEFAULTS)
   const [game, setGame] = useState<Game | null>(savedGame)
-  const [open, setOpen] = useState(false)
+  // Reloading during a game goes back to the table; a new visit starts on the home screen.
+  const [open, setOpen] = useState(() => { try { return !!game && sessionStorage.getItem('carab.open') === 'true' } catch { return false } })
   const t = TEXT[lang]
 
   useEffect(() => { document.documentElement.lang = lang }, [lang])
   useEffect(() => write('carab.settings', settings), [settings])
   useEffect(() => write('carab.game', game), [game])
+  useEffect(() => { try { sessionStorage.setItem('carab.open', String(open)) } catch { /* private mode: reloading goes to the home screen */ } }, [open])
 
   // Que la tauleta no s'adormi a mitja partida.
   useEffect(() => {
