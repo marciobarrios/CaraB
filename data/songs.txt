@@ -201,7 +201,6 @@ verbena|Chayanne|Torero|2002
 verbena|La Oreja de Van Gogh|Rosas|2003
 verbena|Fito & Fitipaldis|Soldadito marinero|2003|72167557
 verbena|Juanes|La camisa negra|2004
-verbena|Daddy Yankee|Gasolina|2004
 verbena|El Canto del Loco|Zapatillas|2005
 verbena|Pereza|Princesas|2005
 verbena|Melendi|Caminando por la vida|2005
@@ -248,7 +247,7 @@ cine|Whitney Houston|I Will Always Love You|1992
 cine|Elton John|Can You Feel the Love Tonight|1994
 cine|Seal|Kiss from a Rose|1994
 cine|The Rembrandts|I'll Be There for You|1995
-cine|Randy Newman|You've Got a Friend in Me|1995
+dibujos|Randy Newman|You've Got a Friend in Me|1995
 cine|Céline Dion|My Heart Will Go On|1997
 cine|Sophie Ellis-Bextor|Murder on the Dancefloor|2001
 cine|Eminem|Lose Yourself|2002
@@ -258,7 +257,7 @@ cine|Rodrigo Amarante|Tuyo|2015
 cine|Ryan Gosling|City of Stars|2016
 cine|Cecilia Krull|My Life Is Going On|2017
 cine|Lady Gaga|Shallow|2018
-cine|Carolina Gaitán|We Don't Talk About Bruno|2021
+dibujos|Carolina Gaitán|We Don't Talk About Bruno|2021
 guateque|Dúo Dinámico|Quince años tiene mi amor|1960
 guateque|The Beatles|Twist and Shout|1963
 guateque|The Beatles|She Loves You|1963
@@ -306,3 +305,312 @@ guateque|Blondie|Heart of Glass|1978
 guateque|Raffaella Carrà|Hay que venir al sur|1978
 guateque|Donna Summer|Hot Stuff|1979
 guateque|Pink Floyd|Another Brick in the Wall, Pt. 2|1979
+perreo|El General|Te ves buena|1990
+perreo|El General|Muévelo|1991
+perreo|Lorna|Papi chulo... te traigo el mmmm...|2003
+perreo|Don Omar|Dale Don dale|2003
+perreo|Don Omar|Dile|2003
+perreo|Ivy Queen|Quiero bailar|2003
+perreo|Daddy Yankee|Gasolina|2004
+perreo|Daddy Yankee|Lo que pasó, pasó|2004
+perreo|Zion & Lennox|Yo voy|2004
+perreo|Don Omar|Reggaeton latino|2005
+perreo|Wisin & Yandel|Rakata|2005
+perreo|Wisin & Yandel|Llamé pa' verte|2005
+perreo|Calle 13|Atrévete-te-te|2005
+perreo|Alexis & Fido|Eso ehh|2005|171734869
+perreo|Rakim & Ken-Y|Down|2006|1172991900
+perreo|Tito El Bambino|Caile|2006
+perreo|Don Omar|Salió el sol|2006
+perreo|Wisin & Yandel|Pam pam|2006
+perreo|Daddy Yankee|Ella me levantó|2007
+perreo|Wisin & Yandel|Sexy movimiento|2007
+perreo|Daddy Yankee|Llamado de emergencia|2008
+perreo|Don Omar|Virtual diva|2009
+perreo|Wisin & Yandel|Abusadora|2009
+perreo|Tito El Bambino|El amor|2009|1489503004
+perreo|Plan B|Si no le contesto|2010
+perreo|Don Omar|Danza Kuduro|2010
+perreo|Daddy Yankee|Limbo|2012
+perreo|J Balvin|6 AM|2013
+perreo|J Balvin|Ay vamos|2014
+perreo|Nicky Jam|Travesuras|2014
+perreo|Nicky Jam|El perdón|2015
+perreo|J Balvin|Ginza|2015
+perreo|Maluma|Borro cassette|2015
+perreo|Nicky Jam|Hasta el amanecer|2016
+perreo|CNCO|Reggaetón lento|2016
+perreo|J Balvin|Mi gente|2017
+perreo|Maluma|Felices los 4|2017
+perreo|Becky G|Mayores|2017
+perreo|Daddy Yankee|Dura|2018
+perreo|Daddy Yankee|Con calma|2019
+perreo|KAROL G|Tusa|2019|1485476561
+perreo|Bad Bunny|Callaíta|2019|1465503235
+perreo|Maluma|Hawái|2020
+perreo|Rauw Alejandro|Todo de ti|2021
+perreo|KAROL G|Provenza|2022
+perreo|Feid|Luna|2023
+perreo|Bad Bunny|DtMF|2025|1787023936
+tropical|Celia Cruz|Quimbara|1974
+tropical|Dimensión Latina|Llorarás|1974|1495470819
+tropical|El Gran Combo de Puerto Rico|Un verano en Nueva York|1975
+tropical|Fruko y sus Tesos|El preso|1975
+tropical|Rubén Blades|Pedro Navaja|1978
+tropical|Héctor Lavoe|El cantante|1978
+tropical|Rodolfo Aicardi|La colegiala|1980
+tropical|Wilfrido Vargas|Abusadora|1981
+tropical|Wilfrido Vargas|El africano|1983
+tropical|Grupo Niche|Cali pachanguero|1984
+tropical|Joe Arroyo|La rebelión|1986|455561899
+tropical|Kaoma|Lambada|1989
+tropical|Juan Luis Guerra|Ojalá que llueva café|1989
+tropical|Juan Luis Guerra|Visa para un sueño|1989
+tropical|Juan Luis Guerra|La bilirrubina|1990
+tropical|Juan Luis Guerra|Burbujas de amor|1990
+tropical|Juan Luis Guerra|Bachata rosa|1990
+tropical|Grupo Niche|Una aventura|1990
+tropical|Juan Luis Guerra|El costo de la vida|1992
+tropical|Jerry Rivera|Amores como el nuestro|1992
+tropical|Carlos Vives|La gota fría|1993
+tropical|Proyecto Uno|El tiburón|1993
+tropical|Selena|Bidi bidi bom bom|1994
+tropical|Carlos Vives|La tierra del olvido|1995
+tropical|Carlos Vives|Pa' Mayté|1995
+tropical|Los Hermanos Rosario|La dueña del swing|1995
+tropical|Los Ángeles Azules|Cómo te voy a olvidar|1996
+tropical|Buena Vista Social Club|Chan Chan|1997
+tropical|Celia Cruz|La vida es un carnaval|1998
+tropical|Elvis Crespo|Suavemente|1998
+tropical|Elvis Crespo|Tu sonrisa|1998
+tropical|Carlos Vives|Fruta fresca|1999
+tropical|Monchy & Alexandra|Hoja en blanco|1999
+tropical|Celia Cruz|La negra tiene tumbao|2001
+tropical|Aventura|Obsesión|2002
+tropical|Marc Anthony|Valió la pena|2004
+tropical|Juan Luis Guerra|Las avispas|2004
+tropical|Juan Luis Guerra|La llave de mi corazón|2007
+tropical|Aventura|Dile al amor|2009
+tropical|Luis Enrique|Yo no sé mañana|2009
+tropical|Prince Royce|Corazón sin cara|2010
+tropical|Juan Luis Guerra|Bachata en Fukuoka|2010
+tropical|Carlos Vives|Volví a nacer|2012
+tropical|Marc Anthony|Vivir mi vida|2013
+tropical|Romeo Santos|Propuesta indecente|2013
+tropical|Prince Royce|Darte un beso|2013
+tropical|Gente de Zona|La gozadera|2015
+tropical|Carlos Vives|La bicicleta|2016
+tropical|Carlos Vives|Robarte un beso|2017
+tropical|KAROL G|Si antes te hubiera conocido|2024
+tropical|Bad Bunny|BAILE INoLVIDABLE|2025|1787022842
+poplatino|José José|El triste|1970
+poplatino|Santana|Oye cómo va|1970
+poplatino|Mercedes Sosa|Gracias a la vida|1971
+poplatino|Juan Gabriel|Querida|1984
+poplatino|Miami Sound Machine|Conga|1985
+poplatino|Soda Stereo|Persiana americana|1986
+poplatino|Luis Miguel|Ahora te puedes marchar|1987
+poplatino|Luis Miguel|La incondicional|1988
+poplatino|Caifanes|La negra Tomasa|1988|205701093
+poplatino|Soda Stereo|De música ligera|1990
+poplatino|Maná|Rayando el sol|1990
+poplatino|Luis Miguel|No sé tú|1991
+poplatino|Maná|Oye mi amor|1992
+poplatino|Chayanne|Provócame|1992
+poplatino|Gloria Estefan|Mi tierra|1993
+poplatino|Luis Miguel|Suave|1993
+poplatino|Los Fabulosos Cadillacs|Matador|1993
+poplatino|Enanitos Verdes|Lamento boliviano|1994
+poplatino|Fito Páez|Mariposa tecknicolor|1994
+poplatino|Café Tacvba|La ingrata|1994
+poplatino|Shakira|Estoy aquí|1995
+poplatino|Thalía|Piel morena|1995
+poplatino|Thalía|Amor a la mexicana|1997
+poplatino|Maná|En el muelle de San Blas|1997
+poplatino|Maná|Clavado en un bar|1997
+poplatino|Andrés Calamaro|Flaca|1997
+poplatino|Shakira|Ciega, sordomuda|1998
+poplatino|Shakira|Ojos así|1998
+poplatino|Ricky Martin|La copa de la vida|1998
+poplatino|Chayanne|Salomé|1998
+poplatino|Santana|Corazón espinado|1999
+poplatino|Paulina Rubio|Y yo sigo aquí|2000
+poplatino|Diego Torres|Color esperanza|2001
+poplatino|Juanes|A Dios le pido|2002
+poplatino|Café Tacvba|Eres|2003
+poplatino|RBD|Rebelde|2004
+poplatino|Shakira|La tortura|2005
+poplatino|Shakira|Hips Don't Lie|2006
+poplatino|Julieta Venegas|Me voy|2006
+poplatino|Julieta Venegas|Limón y sal|2006
+poplatino|Paulina Rubio|Ni una sola palabra|2006
+poplatino|Juanes|Me enamora|2007
+poplatino|Luis Fonsi|No me doy por vencido|2008
+poplatino|Carlos Baute|Colgando en tus manos|2008
+poplatino|Shakira|Waka Waka (This Time for Africa)|2010
+poplatino|Jesse & Joy|¡Corre!|2011
+poplatino|Morat|Cómo te atreves|2015
+poplatino|Danny Ocean|Me rehúso|2016
+poplatino|Sebastián Yatra|Traicionera|2016
+poplatino|Luis Fonsi|Échame la culpa|2017
+poplatino|Camilo|Vida de rico|2020
+poplatino|Sebastián Yatra|Tacones rojos|2021
+rock|Bill Haley & His Comets|Rock Around the Clock|1954
+rock|Little Richard|Tutti Frutti|1955
+rock|Elvis Presley|Jailhouse Rock|1957
+rock|Chuck Berry|Johnny B. Goode|1958
+rock|The Kinks|You Really Got Me|1964
+rock|The Rolling Stones|Paint It, Black|1966
+rock|Steppenwolf|Born to Be Wild|1968
+rock|Creedence Clearwater Revival|Fortunate Son|1969
+rock|Led Zeppelin|Whole Lotta Love|1969
+rock|Black Sabbath|Paranoid|1970
+rock|Creedence Clearwater Revival|Have You Ever Seen the Rain|1970
+rock|Deep Purple|Smoke on the Water|1972
+rock|Lynyrd Skynyrd|Sweet Home Alabama|1974
+rock|Aerosmith|Walk This Way|1975
+rock|Ramones|Blitzkrieg Bop|1976
+rock|Boston|More Than a Feeling|1976
+rock|Queen|We Will Rock You|1977
+rock|Dire Straits|Sultans of Swing|1978
+rock|The Police|Roxanne|1978
+rock|Queen|Don't Stop Me Now|1978
+rock|AC/DC|Highway to Hell|1979
+rock|KISS|I Was Made for Lovin' You|1979
+rock|The Clash|London Calling|1979
+rock|AC/DC|Back in Black|1980
+rock|Journey|Don't Stop Believin'|1981
+rock|Joan Jett & The Blackhearts|I Love Rock 'n' Roll|1981
+rock|The Rolling Stones|Start Me Up|1981
+rock|The Police|Every Breath You Take|1983
+rock|Van Halen|Jump|1983
+rock|Bruce Springsteen|Born in the U.S.A.|1984
+rock|Scorpions|Rock You Like a Hurricane|1984
+rock|Dire Straits|Money for Nothing|1985
+rock|U2|With or Without You|1987
+rock|Guns N' Roses|Welcome to the Jungle|1987
+rock|AC/DC|Thunderstruck|1990
+rock|Scorpions|Wind of Change|1990
+rock|Metallica|Enter Sandman|1991
+rock|Metallica|Nothing Else Matters|1991
+rock|Red Hot Chili Peppers|Under the Bridge|1991
+rock|Radiohead|Creep|1992|1097862231
+rock|Green Day|Basket Case|1994
+rock|Foo Fighters|Everlong|1997
+rock|Blur|Song 2|1997
+rock|The Offspring|Pretty Fly (For a White Guy)|1998
+rock|blink-182|All the Small Things|1999
+rock|Linkin Park|In the End|2000
+rock|System Of A Down|Chop Suey!|2001
+rock|Evanescence|Bring Me to Life|2003
+rock|Green Day|Boulevard of Broken Dreams|2004|1161539476
+rock|Franz Ferdinand|Take Me Out|2004
+rock|Arctic Monkeys|I Bet You Look Good on the Dancefloor|2005
+rock|Kings of Leon|Use Somebody|2008
+rock|Muse|Uprising|2009
+rock|The Black Keys|Lonely Boy|2011
+rock|Imagine Dragons|Radioactive|2012
+rock|Arctic Monkeys|Do I Wanna Know?|2013
+rock|Imagine Dragons|Believer|2017
+rock|Måneskin|ZITTI E BUONI|2021
+rock|Linkin Park|The Emptiness Machine|2024|1766137051
+discoteca|KC & The Sunshine Band|That's the Way (I Like It)|1975
+discoteca|Baccara|Yes Sir, I Can Boogie|1977
+discoteca|Chic|Le Freak|1978
+discoteca|Patrick Hernandez|Born to Be Alive|1978
+discoteca|Chic|Good Times|1979
+discoteca|Sister Sledge|We Are Family|1979
+discoteca|Michael Jackson|Don't Stop 'Til You Get Enough|1979
+discoteca|Lipps Inc.|Funkytown|1979
+discoteca|New Order|Blue Monday|1983
+discoteca|Ryan Paris|Dolce vita|1983
+discoteca|Laura Branigan|Self Control|1984
+discoteca|Modern Talking|You're My Heart, You're My Soul|1984
+discoteca|Baltimora|Tarzan Boy|1985
+discoteca|Sabrina|Boys|1987
+discoteca|Pet Shop Boys|It's a Sin|1987
+discoteca|Technotronic|Pump Up the Jam|1989
+discoteca|Black Box|Ride on Time|1989
+discoteca|C+C Music Factory|Gonna Make You Sweat (Everybody Dance Now)|1990
+discoteca|Chimo Bayo|Así me gusta a mí|1991
+discoteca|Dr. Alban|It's My Life|1992
+discoteca|Ace of Base|All That She Wants|1992
+discoteca|Culture Beat|Mr. Vain|1993
+discoteca|2 Unlimited|No Limit|1993
+discoteca|Corona|The Rhythm of the Night|1993
+discoteca|Rednex|Cotton Eye Joe|1994
+discoteca|Scatman John|Scatman (Ski-Ba-Bop-Ba-Dop-Bop)|1994
+discoteca|La Bouche|Be My Lover|1995
+discoteca|Robert Miles|Children|1995
+discoteca|Gala|Freed from Desire|1996
+discoteca|Daft Punk|Around the World|1997
+discoteca|Stardust|Music Sounds Better with You|1998|1463775977
+discoteca|Vengaboys|Boom, Boom, Boom, Boom!!|1998
+discoteca|ATB|9 PM (Till I Come)|1998
+discoteca|Alice Deejay|Better Off Alone|1999
+discoteca|Darude|Sandstorm|1999
+discoteca|Gigi D'Agostino|L'amour toujours|1999
+discoteca|Daft Punk|One More Time|2000
+discoteca|Modjo|Lady (Hear Me Tonight)|2000
+discoteca|Benny Benassi|Satisfaction|2002
+discoteca|Eric Prydz|Call on Me|2004|1216951255
+discoteca|Bob Sinclar|Love Generation|2005
+discoteca|Madonna|Hung Up|2005
+discoteca|Rihanna|Don't Stop the Music|2007
+discoteca|INNA|Hot|2008
+discoteca|David Guetta|When Love Takes Over|2009
+discoteca|Edward Maya|Stereo Love|2009
+discoteca|LMFAO|Party Rock Anthem|2011
+discoteca|David Guetta|Titanium|2011
+discoteca|Avicii|Levels|2011
+discoteca|Swedish House Mafia|Don't You Worry Child|2012
+discoteca|Martin Garrix|Animals|2013
+discoteca|Calvin Harris|Summer|2014
+discoteca|Major Lazer|Lean On|2015
+discoteca|MEDUZA|Piece of Your Heart|2019
+discoteca|Tiësto|The Business|2020
+discoteca|David Guetta|I'm Good (Blue)|2022
+discoteca|Kylie Minogue|Padam Padam|2023
+dibujos|The Dwarf Chorus|Heigh-Ho|1937|1409984039
+dibujos|Cliff Edwards|When You Wish Upon a Star|1940|714526465
+dibujos|Verna Felton|Bibbidi-Bobbidi-Boo|1950|1443862934
+dibujos|Peggy Lee|He's a Tramp|1955|1440780336
+dibujos|Bill Lee|Cruella de Vil|1961|1443823522
+dibujos|Julie Andrews|Supercalifragilisticexpialidocious|1964|1440796668
+dibujos|Phil Harris|The Bare Necessities|1967|1467938146
+dibujos|Louis Prima|I Wan'na Be Like You|1967|1467938153
+dibujos|Scatman Crothers|Ev'rybody Wants to Be a Cat|1970|1443843920
+dibujos|Marco|De los Apeninos a los Andes|1977|1523935419
+dibujos|Parchís|Comando G|1980|1837681928
+dibujos|Mocedades|La vuelta al mundo de Willy Fog|1984|605070309
+dibujos|Los Gnomos|Soy un gnomo|1985|1804730771
+dibujos|Samuel E. Wright|Under the Sea|1989|1440800842
+dibujos|Jodi Benson|Part of Your World|1989|1440661296
+dibujos|D'Ocon Singers|Los Fruittis|1990|906798359
+dibujos|Angela Lansbury|Beauty and the Beast|1991|1440618907
+dibujos|Jerry Orbach|Be Our Guest|1991|1440618901
+dibujos|SX3|Bola de Drac|1992|1026915080
+dibujos|Lea Salonga|A Whole New World|1992|714526145
+dibujos|Robin Williams|Friend Like Me|1992|714526100
+dibujos|Carmen Twillie|Circle of Life|1994|1440669130
+dibujos|El Rey León|Hakuna Matata|1994|1561435687
+dibujos|Gema Castaño|Colores en el viento|1995|1561429829
+dibujos|Roger Bart|Go the Distance|1997|1412859027
+dibujos|Donny Osmond|I'll Make a Man Out of You|1998|1440662805
+dibujos|Phil Collins|You'll Be in My Heart|1999|1437333914
+dibujos|Bob Esponja|SpongeBob SquarePants Theme|1999|289319967
+dibujos|Smash Mouth|I'm a Believer|2001|1440517522
+dibujos|Rascal Flatts|Life Is a Highway|2006|1440667482
+dibujos|Mandy Moore|I See the Light|2010|1440639422
+dibujos|Gisela|¡Suéltalo!|2013|1440622189
+dibujos|Naima Barroso|Hazme un muñeco de nieve|2013|1440622184
+dibujos|María Parrado|Qué hay más allá|2016|1440640119
+dibujos|Marc Ullod|De nada|2016|1440640233
+dibujos|Shakira|Try Everything|2016|1442711208
+dibujos|Pinkfong|Baby Shark|2016|1264976429
+dibujos|Carlos Rivera|Recuérdame|2017|1440668814
+dibujos|Gael García Bernal|Un poco loco|2017|1440668577
+dibujos|Gisela|Mucho más allá|2019|1487751244
+dibujos|Jessica Darrow|Surface Pressure|2021|1594677759
+dibujos|Sebastián Yatra|Dos oruguitas|2021|1594677763
+dibujos|Saja Boys|Soda Pop|2025|1820264147

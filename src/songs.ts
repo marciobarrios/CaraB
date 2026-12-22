@@ -1,6 +1,6 @@
 import data from './songs.json'
 
-export const THEMES = ['temazos', 'catala', 'nadal', 'verbena', 'cine', 'guateque'] as const
+export const THEMES = ['temazos', 'catala', 'nadal', 'verbena', 'cine', 'guateque', 'perreo', 'tropical', 'poplatino', 'rock', 'discoteca', 'dibujos'] as const
 export type Theme = (typeof THEMES)[number]
 export type Song = { id: number; theme: Theme; artist: string; title: string; year: number; preview: string; url: string }
 

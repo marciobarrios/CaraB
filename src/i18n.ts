@@ -60,8 +60,8 @@ const ca = {
     'Si dius el títol o l’artista abans de girar la funda, guanyes 1 pua. En pots tenir 5.',
     'Amb 1 pua saltes la cançó. Amb 3 compres un disc que es posa sol.',
   ],
-  themes: { temazos: 'Temazos', catala: 'En català', nadal: 'Nadal', verbena: 'Verbena', cine: 'Cine i sèries', guateque: 'Guateque' } as Record<Theme, string>,
-  hints: { temazos: 'Dels 80 fins avui', catala: 'De la Nova Cançó a The Tyets', nadal: 'De Bing Crosby a Mariah', verbena: 'Per ballar i cridar', cine: 'Bandes sonores i sintonies', guateque: 'Els 60 i els 70' } as Record<Theme, string>,
+  themes: { temazos: 'Temazos', catala: 'En català', nadal: 'Nadal', verbena: 'Verbena', cine: 'Cine i sèries', guateque: 'Guateque', perreo: 'Perreo', tropical: 'Tropical', poplatino: 'Pop llatí', rock: 'Rock', discoteca: 'Discoteca', dibujos: 'Disney i dibuixos' } as Record<Theme, string>,
+  hints: { temazos: 'Dels 80 fins avui', catala: 'De la Nova Cançó a The Tyets', nadal: 'De Bing Crosby a Mariah', verbena: 'Per ballar i cridar', cine: 'Bandes sonores i sintonies', guateque: 'Els 60 i els 70', perreo: 'Reggaeton, de El General a Bad Bunny', tropical: 'Salsa, merengue, bachata i cúmbia', poplatino: 'De Luis Miguel a Shakira', rock: 'D’Elvis a Måneskin', discoteca: 'Disco, eurodance i house', dibujos: 'Pel·lícules i sintonies' } as Record<Theme, string>,
 }
 
 const es: typeof ca = {
@@ -122,8 +122,8 @@ const es: typeof ca = {
     'Si dices el título o el artista antes de girar la funda, ganas 1 púa. Puedes tener 5.',
     'Con 1 púa saltas la canción. Con 3 compras un disco que se coloca solo.',
   ],
-  themes: { temazos: 'Temazos', catala: 'En català', nadal: 'Navidad', verbena: 'Verbena', cine: 'Cine y series', guateque: 'Guateque' },
-  hints: { temazos: 'De los 80 hasta hoy', catala: 'De la Nova Cançó a The Tyets', nadal: 'De Bing Crosby a Mariah', verbena: 'Para bailar y gritar', cine: 'Bandas sonoras y sintonías', guateque: 'Los 60 y los 70' },
+  themes: { temazos: 'Temazos', catala: 'En català', nadal: 'Navidad', verbena: 'Verbena', cine: 'Cine y series', guateque: 'Guateque', perreo: 'Perreo', tropical: 'Tropical', poplatino: 'Pop latino', rock: 'Rock', discoteca: 'Discoteca', dibujos: 'Disney y dibujos' },
+  hints: { temazos: 'De los 80 hasta hoy', catala: 'De la Nova Cançó a The Tyets', nadal: 'De Bing Crosby a Mariah', verbena: 'Para bailar y gritar', cine: 'Bandas sonoras y sintonías', guateque: 'Los 60 y los 70', perreo: 'Reguetón, de El General a Bad Bunny', tropical: 'Salsa, merengue, bachata y cumbia', poplatino: 'De Luis Miguel a Shakira', rock: 'De Elvis a Måneskin', discoteca: 'Disco, eurodance y house', dibujos: 'Películas y sintonías' },
 }
 
 export const TEXT = { ca, es }

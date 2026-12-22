@@ -17,7 +17,7 @@ type Props = {
 
 const MAX_PLAYERS = 8
 const TARGETS = [5, 7, 10]
-const COVERS: Record<Theme, number> = { temazos: 11, catala: 5, nadal: 27, verbena: 3, cine: 40, guateque: 18 }
+const COVERS: Record<Theme, number> = { temazos: 11, catala: 5, nadal: 27, verbena: 3, cine: 40, guateque: 18, perreo: 36, tropical: 1, poplatino: 30, rock: 24, discoteca: 43, dibujos: 26 }
 
 export function Setup({ settings, onChange, onStart, onResume, t, lang, onLang }: Props) {
   const [error, setError] = useState('')

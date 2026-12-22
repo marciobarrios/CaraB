@@ -25,7 +25,7 @@ The list is in `data/songs.txt`, one song per line:
 theme|artist|title|year|iTunes id
 ```
 
-The id is optional and picks a specific recording (for example, if a remix comes up).
+The id is optional and picks a specific recording (for example, if a remix comes up). Songs marked as explicit always need it, because the iTunes search leaves them out.
 
 To correct a year or remove a song, edit the line and run `pnpm songs`. To add songs, look up their clips first:
 
