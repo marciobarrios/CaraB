@@ -149,7 +149,7 @@ svg { display: block; }
 .label .rule { fill: none; stroke: var(--tinta); stroke-width: 0.8; opacity: 0.55; }
 .label .side { font: 400 30px var(--display); }
 .spindle { position: absolute; z-index: 2; inset: 48.4%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--metall-fosc) 70%); box-shadow: 0 2px 3px #2a124599; }
-.arm { position: absolute; z-index: 2; right: 3%; top: 5%; height: 67%; pointer-events: none; overflow: visible; filter: drop-shadow(3px 5px 2px #2a124566); }
+.arm { position: absolute; z-index: 2; right: 0.3%; top: 1.65%; height: 73.7%; pointer-events: none; filter: drop-shadow(3px 5px 2px #2a124566); }
 .reach, .track { transform-origin: 30px 28px; }
 .reach { transition: rotate 0.8s var(--in-out); }
 .track { transition: rotate 0.3s linear; }
