@@ -15,7 +15,7 @@ It needs an internet connection: the 30-second clips come straight from iTunes. 
 
 ## Deployment
 
-It lives at https://carab.marciobarrios.com and is public. The GitHub repository is connected to Vercel, so merging a pull request into `master` deploys it to production. Each pull request also gets its own preview deployment.
+It lives at https://carab.marciobarrios.com and is public. The GitHub repository is connected to Vercel, so merging a pull request into `main` deploys it to production. Each pull request also gets its own preview deployment.
 
 ## Changing songs
 
