@@ -194,22 +194,13 @@ svg { display: block; }
 .loose, .ghost { width: clamp(7rem, 25cqh, 10.5rem); font-size: clamp(1rem, 3.6cqh, 1.5rem); box-shadow: 0 6px 0 var(--vora-clara); }
 .loose { flex: none; cursor: grab; touch-action: none; rotate: -4deg; transition: rotate 0.2s var(--press), opacity 0.15s; }
 .loose:hover { rotate: 0deg; }
-/* As if someone picked it up a little: it lifts, sways less and less, and settles. The sway starts after the lift and
- * ends after it lands. It never goes below its place: the stage would clip it on phones. */
-.loose.hint { animation: lift 5.5s 1.2s infinite, sway 5.5s 1.3s infinite; }
-@keyframes lift {
-  0% { translate: 0; animation-timing-function: var(--out); }
-  9%, 16% { translate: 0 -0.55rem; animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
-  27%, 100% { translate: 0; }
-}
-@keyframes sway {
-  0% { rotate: -4deg; }
-  6% { rotate: -7deg; }
-  13% { rotate: -1.8deg; }
-  20% { rotate: -5.2deg; }
-  26% { rotate: -3.4deg; }
-  32%, 100% { rotate: -4deg; }
-  0%, 6%, 13%, 20%, 26% { animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+/* Lifts, sways and drops back. It never goes below its place: the stage would clip it on phones. */
+.loose.hint { animation: beckon 4.5s 1.2s ease-in-out infinite; }
+@keyframes beckon {
+  0%, 20%, 100% { translate: 0; rotate: -4deg; scale: 1; }
+  5% { translate: 0 -0.8rem; rotate: -9deg; scale: 1.05; }
+  10% { translate: 0.35rem -0.8rem; rotate: 3deg; scale: 1.05; }
+  15% { translate: 0 -0.5rem; rotate: -7deg; scale: 1.03; }
 }
 .loose.lifted, .loose.gone { opacity: 0.35; }
 .ghost { position: fixed; left: 0; top: 0; width: 8rem; font-size: 1.2rem; margin: -4rem 0 0 -4rem; rotate: 5deg; pointer-events: none; z-index: 5; }
