@@ -272,6 +272,8 @@ svg { display: block; }
 .shelf .disc :focus-visible { outline-color: var(--tinta); }
 .claim { width: 6.5rem; margin-inline: 0.3rem; position: relative; align-self: center; font-size: 1.05rem; }
 .claim .avatar { position: absolute; right: 0.3rem; bottom: 0.3rem; box-shadow: 0 0 0 3px #fff; }
+.claim.movable { cursor: grab; touch-action: none; transition: opacity 0.15s; }
+.claim.lifted { opacity: 0.35; }
 .bet { height: 6.5rem; display: grid; place-items: center; }
 .bet .pick { width: 5.2rem; height: 5.7rem; fill: var(--mostassa); }
 
