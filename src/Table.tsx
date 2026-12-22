@@ -15,7 +15,7 @@ export function Table({ game, send, t, onLeave }: Props) {
   const leave = useRef<HTMLDialogElement>(null)
   const shelf = useRef<HTMLOListElement>(null)
   const scores = useRef<HTMLUListElement>(null)
-  const { drag, hover, handlers } = useSleeveDrag(shelf, phase === 'listen', (s) => send({ type: 'place', slot: s }))
+  const { drag, hover, handlers } = useSleeveDrag(shelf, phase === 'listen', `${current}/${phase}/${slot}`, (s) => send({ type: 'place', slot: s }))
   const available = challengers(game)
   const track = song(current)
 
@@ -186,11 +186,13 @@ function useMotor(ref: React.RefObject<HTMLElement | null>, on: boolean) {
   }, [on])
 }
 
-/** Arrossegar la funda: troba el forat més proper i desplaça el prestatge en tocar les vores. */
-function useSleeveDrag(shelf: React.RefObject<HTMLOListElement | null>, enabled: boolean, onDrop: (slot: number) => void) {
+/** Arrossegar la funda: troba el forat més proper i desplaça el prestatge en tocar les vores.
+ * A change of `turn` (song, phase or chosen slot) ends the drag: the sleeve being held may no longer be there. */
+function useSleeveDrag(shelf: React.RefObject<HTMLOListElement | null>, enabled: boolean, turn: string, onDrop: (slot: number) => void) {
   const [drag, setDrag] = useState<{ x: number; y: number } | null>(null)
   const [hover, setHover] = useState<number | null>(null)
   const point = useRef<{ x: number; y: number } | null>(null)
+  const live = useRef<AbortController>(null)
 
   const nearest = () => {
     const box = shelf.current?.getBoundingClientRect()
@@ -220,26 +222,35 @@ function useSleeveDrag(shelf: React.RefObject<HTMLOListElement | null>, enabled:
     return () => cancelAnimationFrame(frame)
   }, [dragging])
 
-  const stop = () => { point.current = null; setDrag(null); setHover(null) }
+  const stop = () => { live.current?.abort(); point.current = null; setDrag(null); setHover(null) }
+  useEffect(() => stop, [turn])
+
   const handlers = {
     onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
       if (!enabled || !e.isPrimary) return
-      e.currentTarget.setPointerCapture(e.pointerId)
-      point.current = { x: e.clientX, y: e.clientY }
-      setDrag(point.current)
-    },
-    onPointerMove: (e: React.PointerEvent) => {
-      if (!point.current) return
-      point.current = { x: e.clientX, y: e.clientY }
-      setDrag(point.current)
-    },
-    onPointerUp: () => {
-      if (!point.current) return
-      const s = nearest()
       stop()
-      if (s !== null) onDrop(s)
+      e.currentTarget.setPointerCapture(e.pointerId)
+      const id = e.pointerId
+      const move = (at: { clientX: number; clientY: number }) => {
+        point.current = { x: at.clientX, y: at.clientY }
+        setDrag(point.current)
+      }
+      move(e)
+      // On window, not on the sleeve: the sleeve can be hidden or removed mid-drag and would miss the release.
+      const { signal } = (live.current = new AbortController())
+      const on = (type: 'pointermove' | 'pointerup' | 'pointercancel' | 'lostpointercapture', run: (e: PointerEvent) => void) =>
+        window.addEventListener(type, (ev) => { if (ev.pointerId === id) run(ev) }, { signal })
+      on('pointermove', move)
+      on('pointerup', () => {
+        const s = nearest()
+        stop()
+        if (s !== null) onDrop(s)
+      })
+      on('pointercancel', stop)
+      on('lostpointercapture', stop)
+      // A new first touch means the previous one ended, even if the browser never said so.
+      window.addEventListener('pointerdown', (ev) => { if (ev.isPrimary) stop() }, { signal, capture: true })
     },
-    onPointerCancel: stop,
   }
   return { drag, hover, handlers }
 }
