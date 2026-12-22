@@ -25,9 +25,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-/* On the root element: Safari ignores overscroll-behavior on body. */
-html { overscroll-behavior: none; }
-body { margin: 0; }
+body { margin: 0; overscroll-behavior: none; }
 h1, h2, p, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1, h2, legend { font-family: var(--display); font-weight: 400; line-height: 1.02; text-wrap: balance; }
@@ -233,11 +231,11 @@ svg { display: block; }
   --card: clamp(4.6rem, calc((100vw - 1.5rem - (var(--n) + 1) * var(--slot)) / var(--n) - 0.4rem), 8.75rem);
   display: flex; align-items: stretch; overflow-x: auto; scrollbar-width: none;
   padding: 1.25rem 0.75rem calc(1.25rem + env(safe-area-inset-bottom));
-  /* Safari on iOS 26 paints the area behind its toolbar with the solid background-color of a sticky or fixed element at that edge. */
-  position: sticky; bottom: 0;
   border-top: 0.6rem solid var(--mostassa); background: var(--ampolla) padding-box;
   padding-top: 1.25rem; min-height: 14.5rem;
 }
+/* Safari on iOS 26 paints the area behind its toolbar with the solid background-color of a sticky or fixed element at that edge. */
+.iphone-safari .shelf { position: sticky; bottom: 0; }
 .shelf > :first-child { margin-left: auto; }
 .shelf > :last-child { margin-right: auto; }
 .disc { flex: none; width: var(--card); background: #fff; border-radius: 0.3rem; overflow: hidden; display: flex; flex-direction: column; padding-bottom: 0.45rem; margin-inline: 0.2rem; container-type: inline-size; }
@@ -371,11 +369,9 @@ svg { display: block; }
   .scores .avatar { width: 34px; height: 34px; }
   .loose { width: 5.75rem; }
 }
-/* iPhone: Safari already leaves a green gap between the page and its toolbar, so the shelf adds almost none. */
-@supports (-webkit-touch-callout: none) {
-  @media (max-width: 600px) and (orientation: portrait) {
-    .shelf { padding-bottom: calc(0.2rem + env(safe-area-inset-bottom)); }
-  }
+/* Safari on iPhone already leaves a green gap between the page and its toolbar, so the shelf adds almost none. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .iphone-safari .shelf { padding-bottom: calc(0.2rem + env(safe-area-inset-bottom)); }
 }
 @media (max-height: 560px) and (orientation: landscape) {
   .bar { padding-top: calc(0.4rem + env(safe-area-inset-top)); }
