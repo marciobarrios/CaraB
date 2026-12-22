@@ -15,11 +15,7 @@ It needs an internet connection: the 30-second clips come straight from iTunes. 
 
 ## Deployment
 
-It lives at https://carab-kappa.vercel.app, protected with Vercel Authentication: you need to sign in with an account that has access to the project. Pushing doesn't deploy it; to publish changes:
-
-```sh
-vercel deploy --prod
-```
+It lives at https://carab.marciobarrios.com and is public. The GitHub repository is connected to Vercel, so merging a pull request into `main` deploys it to production. Preview deployments are turned off.
 
 ## Changing songs
 
