@@ -25,7 +25,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; overscroll-behavior: none; }
+/* On the root element: Safari ignores overscroll-behavior on body. */
+html { overscroll-behavior: none; }
+body { margin: 0; }
 h1, h2, p, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1, h2, legend { font-family: var(--display); font-weight: 400; line-height: 1.02; text-wrap: balance; }
@@ -233,8 +235,8 @@ svg { display: block; }
   padding: 1.25rem 0.75rem calc(1.25rem + env(safe-area-inset-bottom));
   /* Safari on iOS 26 paints the area behind its toolbar with the solid background-color of a sticky or fixed element at that edge. */
   position: sticky; bottom: 0;
-  background-color: var(--ampolla); box-shadow: inset 0 0.6rem var(--mostassa);
-  padding-top: 1.85rem; min-height: 14.5rem;
+  border-top: 0.6rem solid var(--mostassa); background: var(--ampolla) padding-box;
+  padding-top: 1.25rem; min-height: 14.5rem;
 }
 .shelf > :first-child { margin-left: auto; }
 .shelf > :last-child { margin-right: auto; }
@@ -320,7 +322,7 @@ svg { display: block; }
   .themes { grid-template-columns: 1fr 1fr; }
   .go { position: static; }
   .shelf { --slot: 2.75rem; --card: 6rem; }
-  .shelf { min-height: 0; padding-block: 1.5rem calc(0.9rem + env(safe-area-inset-bottom)); }
+  .shelf { min-height: 0; padding-block: 0.9rem calc(0.9rem + env(safe-area-inset-bottom)); }
   .disc { min-height: 8.75rem; }
   .disc .cover { height: 3.25rem; }
   .callers { gap: 0.6rem; font-size: 0.9rem; }
@@ -357,7 +359,7 @@ svg { display: block; }
   .verdict { padding-block: 0.15rem; }
   .callers .avatar { width: min(100%, 2.6rem); }
   .key:not(.key-play) { min-height: 2.9rem; }
-  .shelf { padding-block: 1.2rem calc(0.6rem + env(safe-area-inset-bottom)); }
+  .shelf { padding-block: 0.6rem calc(0.6rem + env(safe-area-inset-bottom)); }
   .disc { min-height: 0; }
   .disc .cover { height: 1.75rem; }
   .claim { width: 5rem; }
@@ -368,6 +370,12 @@ svg { display: block; }
   .disc .cover { display: none; }
   .scores .avatar { width: 34px; height: 34px; }
   .loose { width: 5.75rem; }
+}
+/* iPhone: Safari already leaves a green gap between the page and its toolbar, so the shelf adds almost none. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 600px) and (orientation: portrait) {
+    .shelf { padding-bottom: calc(0.2rem + env(safe-area-inset-bottom)); }
+  }
 }
 @media (max-height: 560px) and (orientation: landscape) {
   .bar { padding-top: calc(0.4rem + env(safe-area-inset-top)); }
@@ -382,7 +390,7 @@ svg { display: block; }
   .stage .key:not(.key-play) { min-height: 2.4rem; padding-block: 0.25rem; }
   .moves { gap: 0.6rem; }
   .moves .key:not(.key-main) { min-height: 2.4rem; }
-  .shelf { min-height: 0; padding-block: 1.1rem calc(0.4rem + env(safe-area-inset-bottom)); }
+  .shelf { min-height: 0; padding-block: 0.5rem calc(0.4rem + env(safe-area-inset-bottom)); }
   .disc .cover, .disc .by { display: none; }
   .claim { width: 3.4rem; }
   .bet { height: 3.4rem; }
