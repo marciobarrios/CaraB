@@ -236,6 +236,8 @@ svg { display: block; }
 }
 /* Safari on iOS 26 paints the area behind its toolbar with the solid background-color of a sticky or fixed element at that edge. */
 .iphone-safari .shelf { position: sticky; bottom: 0; }
+/* That area doesn't move with the page, so a bounce would show a gap. Only during a game: this also turns off pull-to-refresh. */
+.iphone-safari:has(.table) { overscroll-behavior: none; }
 .shelf > :first-child { margin-left: auto; }
 .shelf > :last-child { margin-right: auto; }
 .disc { flex: none; width: var(--card); background: #fff; border-radius: 0.3rem; overflow: hidden; display: flex; flex-direction: column; padding-bottom: 0.45rem; margin-inline: 0.2rem; container-type: inline-size; }
