@@ -311,8 +311,8 @@ svg { display: block; }
   .album .sleeve { width: 50dvh; }
 }
 /* White on white: the key needs an outline of its own. */
-.sheet .key:not(.key-main) { border: 2px solid var(--edge); }
-.sheet .key:not(.key-main)::after { margin: -2px; }
+.sheet .key:not(.key-main) { border: 2px solid var(--edge); border-bottom: 0; padding-bottom: calc(0.5rem + 2px); }
+.sheet .key:not(.key-main)::after { margin: -2px -2px 0; }
 .panel > *, .told > *, .over > h1, .over > p { animation: rise 0.3s var(--out) both; }
 .told > * { animation-delay: 0.3s; }
 @keyframes rise { from { translate: 0 0.6rem; opacity: 0; } }
