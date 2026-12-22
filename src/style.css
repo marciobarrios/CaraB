@@ -70,6 +70,8 @@ svg { display: block; }
 .cost { display: inline-flex; align-items: center; gap: 0.2rem; }
 .mini { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; flex: none; }
 .mini .icon { width: 1.1rem; height: 1.1rem; }
+.bar .key.leave { flex: none; width: 2.75rem; min-height: 0; height: 2.75rem; padding: 0; --round: 50%; --depth: 4px; }
+.leave .icon { width: 1.1rem; height: 1.1rem; }
 
 /* Disc */
 .grooves {

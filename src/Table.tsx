@@ -59,7 +59,7 @@ export function Table({ game, send, t, onLeave }: Props) {
             </li>
           ))}
         </ul>
-        <button type="button" className="mini" aria-label={t.leave} onClick={() => openSheet(leave.current)}><Icon name="cross" /></button>
+        <button type="button" className="key leave" aria-label={t.leave} onClick={() => openSheet(leave.current)}><Icon name="cross" /></button>
       </header>
 
       <section className="stage">
