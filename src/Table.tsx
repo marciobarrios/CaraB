@@ -21,6 +21,10 @@ export function Table({ game, send, t, onLeave }: Props) {
   const shelf = useRef<HTMLOListElement>(null)
   const scores = useRef<HTMLUListElement>(null)
   const { drag, hover, handlers } = useSleeveDrag(shelf, phase === 'listen', `${current}/${phase}/${slot}`, (s) => send({ type: 'place', slot: s }))
+  // The sleeve shows that it can be dragged until each player has touched it or placed it once.
+  const [learned, setLearned] = useState<number[]>([])
+  const learn = () => setLearned((l) => (l.includes(turn) ? l : [...l, turn]))
+  useEffect(() => { if (slot !== null) learn() }, [slot])
   const available = challengers(game)
   const track = song(current)
 
@@ -101,7 +105,7 @@ export function Table({ game, send, t, onLeave }: Props) {
             <h1>{t.turn(me.name)}</h1>
             <p>{audio.failed ? t.audioError : slot === null ? t.listen : t.placed}</p>
             <div className="hand">
-              <div className={`sleeve blank loose${drag ? ' lifted' : ''}${slot !== null ? ' gone' : ''}`} role="img" aria-label={t.sleeve} {...handlers}><span>B</span></div>
+              <div className={`sleeve blank loose${drag ? ' lifted' : ''}${slot !== null ? ' gone' : learned.includes(turn) ? '' : ' hint'}`} role="img" aria-label={t.sleeve} {...handlers} onPointerDownCapture={learn}><span>B</span></div>
               <div className="moves">
                 {audio.failed && <button type="button" className="key key-main" onClick={() => send({ type: 'swap' })}>{t.swap}</button>}
                 {slot !== null && <button type="button" className="key key-main" onClick={() => send({ type: 'confirm' })}>{t.confirm}</button>}
