@@ -54,6 +54,7 @@ const ca = {
   again: 'Una altra partida',
   rules: 'Com s’hi juga',
   close: 'Entesos',
+  hide: 'Tanca',
   ruleList: [
     'Escolta la cançó i posa la funda entre els teus discos, segons l’any que va sortir.',
     'Els altres poden cridar «Cara B!» i apostar 1 pua per un altre forat. Si l’encerten i tu no, es queden el disc.',
@@ -116,6 +117,7 @@ const es: typeof ca = {
   again: 'Otra partida',
   rules: 'Cómo se juega',
   close: 'Entendido',
+  hide: 'Cerrar',
   ruleList: [
     'Escucha la canción y coloca la funda entre tus discos, según el año en que salió.',
     'Los demás pueden gritar «¡Cara B!» y apostar 1 púa por otro hueco. Si aciertan y tú no, se quedan el disco.',

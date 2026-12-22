@@ -244,7 +244,8 @@ svg { display: block; }
 .iphone-safari:has(.table) { overscroll-behavior: none; }
 .shelf > :first-child { margin-left: auto; }
 .shelf > :last-child { margin-right: auto; }
-.disc { flex: none; width: var(--card); background: #fff; border-radius: 0.3rem; overflow: hidden; display: flex; flex-direction: column; padding-bottom: 0.45rem; margin-inline: 0.2rem; container-type: inline-size; }
+.disc { flex: none; width: var(--card); background: #fff; border-radius: 0.3rem; overflow: hidden; display: flex; margin-inline: 0.2rem; container-type: inline-size; }
+.disc button { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-bottom: 0.45rem; text-align: left; line-height: inherit; }
 .disc .cover { flex: none; height: 4.5rem; aspect-ratio: auto; }
 .disc .year { font: 400 clamp(1.35rem, 29cqw, 1.9rem)/1 var(--display); padding: 0.45rem 0.45rem 0.2rem; }
 .disc .name, .disc .by { font-size: 0.85rem; line-height: 1.18; padding-inline: 0.5rem; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
@@ -259,6 +260,7 @@ svg { display: block; }
 .slot.hot .icon { scale: 1.25; background: var(--tomaquet); }
 .slot:disabled .icon { opacity: 0; }
 .shelf :focus-visible { outline-color: #fff; outline-offset: -3px; }
+.shelf .disc :focus-visible { outline-color: var(--tinta); }
 .claim { width: 6.5rem; margin-inline: 0.3rem; position: relative; align-self: center; font-size: 1.05rem; }
 .claim .avatar { position: absolute; right: 0.3rem; bottom: 0.3rem; box-shadow: 0 0 0 3px #fff; }
 .bet { height: 6.5rem; display: grid; place-items: center; }
@@ -287,6 +289,16 @@ svg { display: block; }
 .sheet ol { list-style: decimal; padding-left: 1.4rem; display: grid; gap: 0.7rem; }
 .sheet:focus-visible { outline: 0; }
 .sheet .key { margin-top: 1.5rem; }
+.album { width: 22rem; padding: 1.5rem; }
+.album[open] { display: grid; grid-auto-rows: max-content; gap: 1.25rem; }
+.album .sleeve { width: min(100%, 38dvh); }
+.album .front .year { font-size: 3rem; }
+.album h2 { margin-bottom: 0.4rem; overflow-wrap: anywhere; }
+@media (max-height: 560px) and (orientation: landscape) {
+  .album { width: 34rem; }
+  .album[open] { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .album .sleeve { width: 50dvh; }
+}
 /* White on white: the key needs an outline of its own. */
 .sheet .key:not(.key-main) { border: 2px solid var(--edge); }
 .sheet .key:not(.key-main)::after { margin: -2px; }

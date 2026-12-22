@@ -16,6 +16,8 @@ export function Table({ game, send, t, onLeave }: Props) {
   const [rival, setRival] = useState<number | null>(null)
   const table = useRef<HTMLElement>(null)
   const leave = useRef<HTMLDialogElement>(null)
+  const album = useRef<HTMLDialogElement>(null)
+  const [seen, setSeen] = useState<number | null>(null)
   const shelf = useRef<HTMLOListElement>(null)
   const scores = useRef<HTMLUListElement>(null)
   const { drag, hover, handlers } = useSleeveDrag(shelf, phase === 'listen', `${current}/${phase}/${slot}`, (s) => send({ type: 'place', slot: s }))
@@ -125,7 +127,9 @@ export function Table({ game, send, t, onLeave }: Props) {
             )}
             {id !== null && (
               <li className={phase === 'reveal' && id === current ? 'disc fresh' : 'disc'} data-focus={(phase === 'reveal' && id === current) || undefined}>
-                <Cover seed={id} /><strong className="year">{song(id).year}</strong><span className="name">{song(id).title}</span><span className="by">{song(id).artist}</span>
+                <button type="button" aria-haspopup="dialog" onClick={() => { setSeen(id); openSheet(album.current) }}>
+                  <Cover seed={id} /><strong className="year">{song(id).year}</strong><span className="name">{song(id).title}</span><span className="by">{song(id).artist}</span>
+                </button>
               </li>
             )}
           </Fragment>
@@ -141,6 +145,18 @@ export function Table({ game, send, t, onLeave }: Props) {
           <button type="button" className="key key-main" onClick={() => leave.current?.close()}>{t.stay}</button>
           <button type="button" className="key" onClick={onLeave}>{t.leave}</button>
         </div>
+      </dialog>
+
+      {/* On phones the shelf has no room for long titles and artists. A tap anywhere closes it. */}
+      <dialog ref={album} className="sheet album" tabIndex={-1} aria-label={seen === null ? undefined : song(seen).title} onClick={() => album.current?.close()}>
+        {seen !== null && <>
+          <div className="sleeve front"><Cover seed={seen} /><strong className="year">{song(seen).year}</strong></div>
+          <div>
+            <h2>{song(seen).title}</h2>
+            <p className="artist">{song(seen).artist}</p>
+            <button type="button" className="key key-main">{t.hide}</button>
+          </div>
+        </>}
       </dialog>
     </main>
   )
