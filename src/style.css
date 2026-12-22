@@ -8,6 +8,7 @@
   --uva: #5b2c94;
   --vora-clara: #c9a5c0;
   --vora-mostassa: #a86e00;
+  --vora-uva: #3d1c69;
   --metall: #f6eef3;
   --metall-fosc: #b9a9c0;
   --display: 'Shrikhand', Georgia, serif;
@@ -51,7 +52,7 @@ svg { display: block; }
   background: var(--face); box-shadow: 0 var(--depth) 0 var(--edge); font-weight: 700; line-height: 1.15;
   transition: translate 0.14s var(--press), box-shadow 0.14s var(--press);
 }
-.key-main { --face: var(--uva); --edge: var(--tinta); color: #fff; }
+.key-main { --face: var(--uva); --edge: var(--vora-uva); color: #fff; }
 .key-small { min-height: 2.75rem; padding: 0.35rem 1rem; --round: 0.7rem; --depth: 4px; color: var(--tinta); }
 /* Latched: stays half pressed while active. */
 .key.latched, .goal input:checked + .key { translate: 0 4px; --depth: 2px; box-shadow: 0 var(--depth) 0 var(--edge), inset 0 2px 0 #2a124526; }
