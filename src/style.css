@@ -398,9 +398,10 @@ svg { display: block; }
   .scores .avatar { width: 34px; height: 34px; }
   .loose { width: 5.75rem; }
 }
-/* Safari on iPhone already leaves a green gap between the page and its toolbar, so the shelf adds almost none. */
+/* Safari on iPhone already leaves a green gap between the page and its toolbar, so the shelf only adds room for
+ * the 4px ring of a new record, above the strip at the very bottom. */
 @media (max-width: 600px) and (orientation: portrait) {
-  .iphone-safari .shelf { padding-bottom: calc(0.2rem + env(safe-area-inset-bottom)); }
+  .iphone-safari .shelf { padding-bottom: calc(0.4rem + env(safe-area-inset-bottom)); }
 }
 @media (max-height: 560px) and (orientation: landscape) {
   .bar { padding-top: calc(0.4rem + env(safe-area-inset-top)); }
