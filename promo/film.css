@@ -1,0 +1,30 @@
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+#root, .scene { position: absolute; inset: 0; overflow: hidden; }
+.scene::before { content: ''; position: absolute; inset: 0; background: var(--gra); opacity: .2; }
+.at { position: absolute; left: 0; top: 0; }
+.big { font: 400 120px/1.04 var(--display); text-wrap: balance; }
+.w { display: inline-block; white-space: pre; }
+.sub { font: 700 54px/1.2 'Bricolage Grotesque Variable', sans-serif; text-wrap: balance; }
+.badge { width: 132px; height: 132px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--tomaquet); color: #fff; font: 400 84px/1 var(--display); box-shadow: 0 9px 0 #b32a1b; }
+.caption { position: absolute; left: 64px; right: 56px; top: 110px; height: 330px; display: flex; align-items: center; gap: 34px; }
+.caption .big { font-size: 104px; }
+.record { position: absolute; border-radius: 50%; }
+.record .vinyl { position: absolute; inset: 0; }
+.tablet { position: absolute; left: 0; top: 0; padding: 24px; border-radius: 52px; background: #1c0b30; box-shadow: 0 0 0 3px #5a3a80, 0 40px 60px -10px #2a124580; transform-origin: 0 0; }
+.tablet iframe { display: block; width: 640px; height: 940px; border: 0; border-radius: 30px; background: var(--rosa); }
+.finger { position: absolute; width: 74px; height: 74px; margin: -37px; border-radius: 50%; background: #ffffffb0; border: 5px solid var(--tinta); box-shadow: 0 8px 14px #2a124566; }
+.ring { position: absolute; border-radius: 50%; border: 7px solid #fff; }
+.talk { position: absolute; display: flex; align-items: center; }
+.talk .avatar { box-shadow: 0 0 0 9px #fff, 0 14px 24px #2a124550; }
+.bubble { position: relative; background: #fff; color: var(--tinta); border-radius: 44px; padding: 24px 40px 26px; font: 800 60px/1.08 'Bricolage Grotesque Variable', sans-serif; box-shadow: 0 9px 0 var(--vora-clara); white-space: pre; }
+.bubble::before { content: ''; position: absolute; top: calc(50% - 22px); border: 22px solid transparent; }
+.bubble.r::before { left: -36px; border-right-color: #fff; }
+.bubble.l::before { right: -36px; border-left-color: #fff; }
+.rule-row { position: absolute; left: 80px; width: 920px; height: 250px; display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 40px; background: #fff; border-radius: 48px; padding: 0 44px; box-shadow: 0 12px 0 var(--vora-mostassa); }
+.rule-row .n { font: 400 130px/1 var(--display); display: flex; align-items: center; gap: 16px; }
+.rule-row .n .pick { width: 112px; height: 121px; }
+.rule-row .sub { font-size: 62px; line-height: 1.1; }
+.tile { position: absolute; width: 292px; color: #fff; font: 400 43px/1.05 var(--display); text-align: center; }
+.tile .cover { border-radius: 16px; height: 210px; aspect-ratio: auto; margin-bottom: 16px; }
+.url { background: var(--uva); color: #fff; border-radius: 40px; padding: 30px 48px 34px; font: 800 58px/1 'Bricolage Grotesque Variable', sans-serif; box-shadow: 0 14px 0 var(--vora-uva); }
+.record .label { z-index: 3; left: 29%; top: 29%; width: 42%; height: 42%; box-shadow: none; }
