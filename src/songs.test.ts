@@ -6,11 +6,12 @@ describe('llista de cançons', () => {
     expect(new Set(SONGS.map((s) => s.id)).size).toBe(SONGS.length)
     expect(new Set(SONGS.map((s) => `${s.artist}|${s.title}`)).size).toBe(SONGS.length)
   })
-  it('totes tenen any creïble i fragment', () => {
+  it('totes tenen any creïble, fragment i caràtula', () => {
     for (const s of SONGS) {
       expect(s.year, s.title).toBeGreaterThan(1930)
       expect(s.year, s.title).toBeLessThan(2027)
       expect(s.preview, s.title).toMatch(/^https:\/\//)
+      expect(s.cover, s.title).toMatch(/^https:\/\/.+\/600x600bb\.jpg$/)
     }
   })
   it('cada temàtica dona per a una partida de sis persones', () => {
