@@ -1,0 +1,15 @@
+html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: var(--tinta); }
+.stage-x { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; overflow: hidden; border-radius: 0 0 48px 48px; background: var(--rosa); }
+.stage-x iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
+.finger { position: absolute; width: 96px; height: 96px; margin: -48px; border-radius: 50%; background: #ffffff9c; border: 6px solid var(--tinta); box-shadow: 0 10px 18px #2a124566; }
+.ring { position: absolute; border-radius: 50%; border: 8px solid #fff; }
+.speed { position: absolute; right: 40px; top: 40px; padding: 12px 26px 14px; border-radius: 24px; background: var(--tinta); color: #fff; font: 800 44px/1 'Bricolage Grotesque Variable', sans-serif; font-variant-numeric: tabular-nums; }
+.scope { position: absolute; left: 0; top: 1000px; width: 1080px; height: 350px; color: #fff; }
+.scope h1 { position: absolute; left: 48px; top: 36px; font-size: 64px; white-space: nowrap; }
+.scope p { position: absolute; left: 50px; top: 118px; font: 600 36px/1.2 'Bricolage Grotesque Variable', sans-serif; color: var(--rosa); white-space: nowrap; }
+.scope .value { position: absolute; left: 48px; bottom: 46px; color: var(--mostassa); font: 800 74px/1 'Bricolage Grotesque Variable', sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scope svg { position: absolute; left: 330px; top: 188px; overflow: visible; }
+.last { position: absolute; inset: 0; overflow: hidden; background: var(--rosa); }
+.last .big-record { position: absolute; left: 90px; top: 60px; width: 900px; height: 900px; }
+.last h1 { position: absolute; left: 0; right: 0; top: 350px; text-align: center; color: #fff; font-size: 290px; white-space: nowrap; text-shadow: 0 14px 0 var(--tomaquet); }
+.last p { position: absolute; left: 60px; right: 60px; text-align: center; text-wrap: balance; }
