@@ -69,7 +69,7 @@ describe('pues', () => {
     expect(bought.players[0]).toMatchObject({ line: [1970, 1980], picks: 0 })
     expect(bought.current).toBe(2000)
   })
-  it('dir títol o artista en dona una, es pot desfer i respecta el màxim', () => {
+  it('dir títol i artista en dona una, es pot desfer i respecta el màxim', () => {
     const g = run(start([1980, 1990, 2000, 2010]), { type: 'place', slot: 1 }, { type: 'confirm' }, { type: 'reveal' }, { type: 'named' })
     expect(g.players[0].picks).toBe(3)
     expect(run(g, { type: 'named' }).players[0].picks).toBe(2)
