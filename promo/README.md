@@ -23,3 +23,7 @@ uv run --no-project --with numpy,scipy promo/sound_x.py /tmp/sound.wav
 ```
 
 It runs at 60 fps, so ffmpeg needs `-framerate 60`. Shot times are in `x.tsx`; `sound_x.py` repeats them by hand.
+
+## Share image
+
+`share.tsx` draws the image that X and other networks show with the link. With Vite running as above, `node promo/share.mjs` writes it to `public/share.jpg`, which is committed.
