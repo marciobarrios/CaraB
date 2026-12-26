@@ -43,6 +43,20 @@ export function shuffle<T>(items: readonly T[], random = Math.random): T[] {
   return out
 }
 
+/**
+ * Shuffles so that songs from recent games come last: never heard first, then by how long ago they were played.
+ * Each group keeps the share of the deck a plain shuffle gives it, so a worn-out theme doesn't vanish from the mix.
+ * `heard` lists the songs of each past game, oldest first.
+ */
+export function freshFirst(ids: readonly number[], heard: readonly (readonly number[])[], groupOf: (id: number) => string, random = Math.random): number[] {
+  const last = new Map(heard.flatMap((game, i) => game.map((id) => [id, i] as const)))
+  const age = (id: number) => last.get(id) ?? -1
+  const mixed = shuffle(ids, random)
+  const queues = new Map<string, number[]>()
+  for (const id of [...mixed].sort((a, b) => age(a) - age(b))) queues.set(groupOf(id), [...(queues.get(groupOf(id)) ?? []), id])
+  return mixed.map((id) => queues.get(groupOf(id))!.shift()!)
+}
+
 /** Un forat és bo si l'any no trenca l'ordre. Amb anys iguals, valen els dos costats. */
 export function fits(line: readonly number[], slot: number, id: number, yearOf: YearOf) {
   const y = yearOf(id)
