@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { type Action, type Game, MAX_PICKS, fits, newGame, play, ranking, shuffle } from './game'
+import { type Action, type Game, MAX_PICKS, fits, freshFirst, newGame, play, ranking, shuffle } from './game'
 
 // En els tests, l'identificador de cada cançó és el seu any.
 const yearOf = (id: number) => id
@@ -91,5 +91,27 @@ describe('final', () => {
   })
   it('barreja sense perdre cap cançó', () => {
     expect(shuffle([1, 2, 3, 4, 5]).sort()).toEqual([1, 2, 3, 4, 5])
+  })
+})
+
+describe('freshFirst', () => {
+  const ids = Array.from({ length: 60 }, (_, i) => i)
+  const one = () => 'rock'
+  it('does not repeat songs until the rest have been played', () => {
+    const first = freshFirst(ids, [], one).slice(0, 25)
+    const second = freshFirst(ids, [first], one).slice(0, 25)
+    expect(second.filter((id) => first.includes(id))).toEqual([])
+    // Only 10 are left unheard, so the third game goes on with the oldest ones.
+    const third = freshFirst(ids, [first, second], one)
+    expect(third.slice(0, 35).filter((id) => second.includes(id))).toEqual([])
+    expect([...third].sort((a, b) => a - b)).toEqual(ids)
+  })
+  it('a song heard again counts from its latest game', () => {
+    expect(freshFirst([1, 2, 3], [[1], [2], [1]], one)).toEqual([3, 2, 1])
+  })
+  it('keeps the theme mix of a plain shuffle even if one theme is all heard', () => {
+    const themeOf = (id: number) => (id < 30 ? 'rock' : 'cine')
+    const random = () => 0.5
+    expect(freshFirst(ids, [ids.slice(0, 30)], themeOf, random).map(themeOf)).toEqual(shuffle(ids, random).map(themeOf))
   })
 })
