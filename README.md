@@ -13,6 +13,14 @@ pnpm dev        # also prints the local network address, to open it from the tab
 
 It needs an internet connection: the 30-second clips and the covers come straight from iTunes. The game in progress is saved on the device.
 
+## Tests
+
+```sh
+pnpm test
+```
+
+The tests run on [Bun](https://bun.sh) 1.5 or later, which has to be installed separately. Playing and building the game don't need it.
+
 ## Deployment
 
 It lives at https://carab.marciobarrios.com and is public. The GitHub repository is connected to Vercel, so merging a pull request into `main` deploys it to production. Each pull request also gets its own preview deployment, which needs a Vercel login to open.
