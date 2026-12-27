@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { SONGS, THEMES, songsIn } from './songs'
 
 describe('llista de cançons', () => {

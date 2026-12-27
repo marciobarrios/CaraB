@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { type Action, type Game, MAX_PICKS, fits, freshFirst, newGame, play, ranking, shuffle } from './game'
 
 // En els tests, l'identificador de cada cançó és el seu any.
