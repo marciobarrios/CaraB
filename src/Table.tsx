@@ -25,6 +25,9 @@ export function Table({ game, send, t, onLeave }: Props) {
   const [learned, setLearned] = useState<number[]>([])
   const learn = () => setLearned((l) => (l.includes(turn) ? l : [...l, turn]))
   useEffect(() => { if (slot !== null) learn() }, [slot])
+  // Who can win the pick first is explained only on each player's first turn: every turn was too repetitive.
+  const [told, setTold] = useState<number[]>([])
+  useEffect(() => { if (phase !== 'listen') setTold((l) => (l.includes(turn) ? l : [...l, turn])) }, [phase, turn])
   const available = challengers(game)
   const track = song(current)
 
@@ -115,7 +118,7 @@ export function Table({ game, send, t, onLeave }: Props) {
         ) : (
           <div className="panel" key={current}>
             <h1>{t.turn(me.name)}</h1>
-            <p>{audio.failed ? t.audioError : <><span>{slot === null ? t.listen : t.placed} </span>{players.length > 1 && <span>{t.nameFirst(me.name)}</span>}</>}</p>
+            <p>{audio.failed ? t.audioError : <><span>{slot === null ? t.listen : t.placed} </span>{players.length > 1 && !told.includes(turn) && <span>{t.nameFirst(me.name)}</span>}</>}</p>
             <div className="hand">
               <div className={`sleeve blank loose${drag ? ' lifted' : ''}${slot !== null ? ' gone' : learned.includes(turn) ? '' : ' hint'}`} role="img" aria-label={t.sleeve} {...handlers} onPointerDownCapture={learn}><span>B</span></div>
               <div className="moves">
