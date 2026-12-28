@@ -25,6 +25,6 @@ html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
 .rule-row .n .pick { width: 112px; height: 121px; }
 .rule-row .sub { font-size: 62px; line-height: 1.1; }
 .tile { position: absolute; width: 292px; color: #fff; font: 400 43px/1.05 var(--display); text-align: center; }
-.tile .cover { border-radius: 16px; height: 210px; aspect-ratio: auto; margin-bottom: 16px; }
+.tile .cover { border-radius: 16px; height: 165px; aspect-ratio: auto; margin-bottom: 10px; }
 .url { background: var(--uva); color: #fff; border-radius: 40px; padding: 30px 48px 34px; font: 800 58px/1 'Bricolage Grotesque Variable', sans-serif; box-shadow: 0 14px 0 var(--vora-uva); }
 .record .label { z-index: 3; left: 29%; top: 29%; width: 42%; height: 42%; box-shadow: none; }
