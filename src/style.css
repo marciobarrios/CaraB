@@ -399,6 +399,13 @@ svg { display: block; }
   .disc .cover { display: none; }
   .scores .avatar { width: 34px; height: 34px; }
   .loose { width: 5.75rem; }
+  .stage { gap: 0.8rem; padding-block: 0.4rem; }
+  .panel { gap: 0.35rem; }
+  .panel h1 { font-size: 1.4rem; }
+  .panel > p { font-size: 0.85rem; line-height: 1.2; }
+  .panel > p span + span { margin-top: 0.2rem; }
+  .callers { margin: 0; gap: 0.4rem; font-size: 0.8rem; }
+  .callers button { gap: 0.1rem; }
 }
 /* Safari on iPhone already leaves a green gap between the page and its toolbar, so the shelf only adds room for
  * the 4px ring of a new record, above the strip at the very bottom. */

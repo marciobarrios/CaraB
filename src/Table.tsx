@@ -115,7 +115,7 @@ export function Table({ game, send, t, onLeave }: Props) {
         ) : (
           <div className="panel" key={current}>
             <h1>{t.turn(me.name)}</h1>
-            <p>{audio.failed ? t.audioError : slot === null ? t.listen : t.placed}</p>
+            <p>{audio.failed ? t.audioError : <><span>{slot === null ? t.listen : t.placed} </span>{players.length > 1 && <span>{t.nameFirst(me.name)}</span>}</>}</p>
             <div className="hand">
               <div className={`sleeve blank loose${drag ? ' lifted' : ''}${slot !== null ? ' gone' : learned.includes(turn) ? '' : ' hint'}`} role="img" aria-label={t.sleeve} {...handlers} onPointerDownCapture={learn}><span>B</span></div>
               <div className="moves">
