@@ -16,7 +16,8 @@ export type Game = {
   phase: Phase
   /** Qui s'ha quedat el disc en girar la funda; null si torna a la caixa. */
   winner: number | null
-  named: boolean
+  /** Who said the title and artist and won the pick; null if nobody did. */
+  named: number | null
   target: number
 }
 
@@ -26,7 +27,7 @@ export type Action =
   | { type: 'contest'; player: number; slot: number }
   | { type: 'withdraw'; player: number }
   | { type: 'reveal' }
-  | { type: 'named' }
+  | { type: 'named'; player: number }
   | { type: 'skip' }
   | { type: 'swap' }
   | { type: 'buy' }
@@ -77,7 +78,7 @@ export function newGame(players: { name: string; look: number }[], ids: number[]
   const deck = [...ids]
   return {
     players: players.map((p) => ({ ...p, line: [deck.shift()!], picks: START_PICKS })),
-    turn: 0, current: deck.shift()!, deck, slot: null, rivals: [], phase: 'listen', winner: null, named: false, target,
+    turn: 0, current: deck.shift()!, deck, slot: null, rivals: [], phase: 'listen', winner: null, named: null, target,
   }
 }
 
@@ -96,7 +97,8 @@ export function play(g: Game, a: Action, yearOf: YearOf): Game {
     case 'confirm': {
       if (g.phase !== 'listen' || g.slot === null) return g
       const next: Game = { ...g, phase: 'contest' }
-      return challengers(next).length ? next : play(next, { type: 'reveal' }, yearOf)
+      // Rivals without picks can't call «Cara B!», but they can still win one by naming the song.
+      return g.players.length > 1 ? next : play(next, { type: 'reveal' }, yearOf)
     }
     case 'contest': {
       const free = a.slot !== g.slot && !g.rivals.some((r) => r.slot === a.slot)
@@ -113,10 +115,14 @@ export function play(g: Game, a: Action, yearOf: YearOf): Game {
       const done: Game = { ...g, phase: 'reveal', winner }
       return winner === null ? done : edit(done, winner, (p) => ({ line: insert(p.line, g.current, yearOf) }))
     }
-    case 'named':
+    case 'named': {
       // Es paga sobre la paraula del grup: es pot desmarcar si algú s'ha equivocat.
-      if (g.phase !== 'reveal' || (!g.named && me.picks >= MAX_PICKS)) return g
-      return edit({ ...g, named: !g.named }, g.turn, (p) => ({ picks: p.picks + (g.named ? -1 : 1) }))
+      // There is a single pick on offer, so choosing someone else moves it.
+      const off = g.named === a.player
+      if (g.phase !== 'reveal' || !g.players[a.player] || (!off && g.players[a.player].picks >= MAX_PICKS)) return g
+      const back = g.named === null ? g : edit({ ...g, named: null }, g.named, (p) => ({ picks: p.picks - 1 }))
+      return off ? back : edit({ ...back, named: a.player }, a.player, (p) => ({ picks: p.picks + 1 }))
+    }
     case 'skip':
       if (g.phase !== 'listen' || me.picks < 1 || !g.deck.length) return g
       return draw(edit(g, g.turn, (p) => ({ picks: p.picks - 1 })))
@@ -131,7 +137,7 @@ export function play(g: Game, a: Action, yearOf: YearOf): Game {
     case 'next':
       if (g.phase !== 'reveal') return g
       if (g.players.some((p) => p.line.length >= g.target)) return { ...g, phase: 'over' }
-      return draw({ ...g, phase: 'listen', turn: (g.turn + 1) % g.players.length, rivals: [], winner: null, named: false })
+      return draw({ ...g, phase: 'listen', turn: (g.turn + 1) % g.players.length, rivals: [], winner: null, named: null })
   }
 }
 

@@ -70,11 +70,22 @@ describe('pues', () => {
     expect(bought.current).toBe(2000)
   })
   it('dir títol i artista en dona una, es pot desfer i respecta el màxim', () => {
-    const g = run(start([1980, 1990, 2000, 2010]), { type: 'place', slot: 1 }, { type: 'confirm' }, { type: 'reveal' }, { type: 'named' })
+    const g = run(start([1980, 1990, 2000, 2010]), { type: 'place', slot: 1 }, { type: 'confirm' }, { type: 'reveal' }, { type: 'named', player: 0 })
     expect(g.players[0].picks).toBe(3)
-    expect(run(g, { type: 'named' }).players[0].picks).toBe(2)
-    const full = { ...g, named: false, players: g.players.map((p) => ({ ...p, picks: MAX_PICKS })) }
-    expect(run(full, { type: 'named' })).toBe(full)
+    expect(run(g, { type: 'named', player: 0 })).toMatchObject({ named: null, players: [{ picks: 2 }, { picks: 2 }] })
+    const full = { ...g, named: null, players: g.players.map((p) => ({ ...p, picks: MAX_PICKS })) }
+    expect(run(full, { type: 'named', player: 0 })).toBe(full)
+  })
+  it('a rival who names the song wins the pick, and only one player can have it', () => {
+    const g = run(start([1980, 1990, 2000, 2010]), { type: 'place', slot: 1 }, { type: 'confirm' }, { type: 'reveal' }, { type: 'named', player: 1 })
+    expect(g).toMatchObject({ named: 1, players: [{ picks: 2 }, { picks: 3 }] })
+    expect(run(g, { type: 'named', player: 0 })).toMatchObject({ named: 0, players: [{ picks: 3 }, { picks: 2 }] })
+    expect(run(g, { type: 'next' }).named).toBeNull()
+  })
+  it('rivals without picks still get their moment to name the song', () => {
+    const g = start([1980, 1990, 2000, 2010])
+    g.players[1].picks = 0
+    expect(run(g, { type: 'place', slot: 1 }, { type: 'confirm' }).phase).toBe('contest')
   })
 })
 
@@ -85,7 +96,7 @@ describe('final', () => {
     expect(ranking(g)[0].name).toBe('Marta')
   })
   it('s’acaba quan no queden cançons i desempata per pues', () => {
-    const g = run(start([1980, 1990, 2000]), { type: 'place', slot: 0 }, { type: 'confirm' }, { type: 'contest', player: 1, slot: 1 }, { type: 'withdraw', player: 1 }, { type: 'reveal' }, { type: 'named' }, { type: 'next' })
+    const g = run(start([1980, 1990, 2000]), { type: 'place', slot: 0 }, { type: 'confirm' }, { type: 'contest', player: 1, slot: 1 }, { type: 'withdraw', player: 1 }, { type: 'reveal' }, { type: 'named', player: 0 }, { type: 'next' })
     expect(g.phase).toBe('over')
     expect(ranking(g).map((p) => p.name)).toEqual(['Marta', 'Pau'])
   })

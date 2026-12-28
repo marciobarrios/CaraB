@@ -16,6 +16,8 @@ const write = (key: string, value: unknown) => {
 /** Una partida desada només serveix si totes les cançons encara són a la llista. */
 function savedGame() {
   const g = read<Game>('carab.game')
+  // Games saved before rivals could win the pick only say whether whose turn it was named the song.
+  if (g && typeof g.named === 'boolean') g.named = g.named ? g.turn : null
   const known = new Set(SONGS.map((s) => s.id))
   return g && g.phase !== 'over' && [g.current, ...g.deck, ...g.players.flatMap((p) => p.line)].every((id) => known.has(id)) ? g : null
 }

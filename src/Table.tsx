@@ -83,7 +83,17 @@ export function Table({ game, send, t, onLeave }: Props) {
               <h2>{track.title}</h2>
               <p className="artist">{track.artist}</p>
               <p className={winner === null ? 'verdict bad' : 'verdict'}>{winner === null ? t.lost : winner === turn ? t.won(me.name) : t.stolen(players[winner].name)}</p>
-              <label className="check"><input type="checkbox" checked={game.named} disabled={!game.named && me.picks >= MAX_PICKS} onChange={() => send({ type: 'named' })} /><span>{t.named(me.name)} (+1 <Pick />)</span></label>
+              <div className="namers" role="group" aria-label={t.named}>
+                <p>{t.named} (+1 <Pick />)</p>
+                {/* Whose turn it is comes first: the others only win the pick if they didn't know the song. */}
+                <div>
+                  {players.map((_, i) => (turn + i) % players.length).map((i) => (
+                    <button type="button" key={i} aria-label={players[i].name} aria-pressed={game.named === i} disabled={game.named !== i && players[i].picks >= MAX_PICKS} onClick={() => send({ type: 'named', player: i })}>
+                      <Avatar name={players[i].name} look={players[i].look} size={44} />
+                    </button>
+                  ))}
+                </div>
+              </div>
               <button type="button" className="key key-main" onClick={() => send({ type: 'next' })}>{ending ? t.finish : t.next(next.name)}</button>
               <p className="credit">{t.courtesy}. <a href={track.url} target="_blank" rel="noreferrer">{t.apple}</a></p>
             </div>
@@ -91,7 +101,7 @@ export function Table({ game, send, t, onLeave }: Props) {
         ) : phase === 'contest' ? (
           <div className="panel" key="contest">
             <h1>{t.contestTitle}</h1>
-            <p>{rival === null ? t.contestHelp : t.contestPick(players[rival].name)}</p>
+            <p>{rival === null ? <><span>{t.contestHelp} </span><span>{t.contestName(me.name)}</span></> : t.contestPick(players[rival].name)}</p>
             <div className="callers">
               {players.map((p, i) => i !== turn && (
                 <button type="button" key={i} aria-pressed={rival === i || rivals.some((r) => r.player === i)} disabled={!available.includes(i) && !rivals.some((r) => r.player === i)}

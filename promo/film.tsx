@@ -234,7 +234,7 @@ function Film({ t }: { t: number }) {
       <Words text="para todas las edades" t={t} at={C.themes + 0.35} style={{ position: 'absolute', left: 0, right: 0, top: 345, textAlign: 'center', color: '#fff', fontSize: 84 }} />
       {THEMES.map((id, i) => {
         const k = spring(t, C.themes + 0.45 + i * 0.075)
-        return <div key={id} className="tile" style={{ left: 66 + (i % 3) * 328, top: 520 + Math.floor(i / 3) * 336, transform: `scale(${k}) rotate(${(1 - k) * 60 + (i % 2 ? 2 : -2) * (1 + pulse(t))}deg)` }}><Cover seed={[11, 5, 27, 3, 40, 18, 36, 1, 30, 24, 43, 26][i]} />{TEXT.es.themes[id]}</div>
+        return <div key={id} className="tile" style={{ left: 66 + (i % 3) * 328, top: 520 + Math.floor(i / 3) * 270, transform: `scale(${k}) rotate(${(1 - k) * 60 + (i % 2 ? 2 : -2) * (1 + pulse(t))}deg)` }}><Cover seed={[11, 5, 27, 3, 40, 18, 36, 1, 30, 24, 43, 26, 8, 14, 21][i]} />{TEXT.es.themes[id]}</div>
       })}
     </Wipe>}
 

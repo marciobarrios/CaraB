@@ -31,12 +31,13 @@ const ca = {
   picks: (n: number) => (n === 1 ? '1 pua' : `${n} pues`),
   contestTitle: 'Algú diu «Cara B!»?',
   contestHelp: 'Si creus que va en un altre lloc, toca el teu avatar i després el forat. Costa 1 pua.',
+  contestName: (n: string) => `Si ${n} no ha dit el títol i l’artista, el primer que els digui guanya 1 pua.`,
   contestPick: (n: string) => `${n}, tria el forat bo.`,
   flip: 'Gira la funda',
   won: (n: string) => `Disc per a ${n}!`,
   stolen: (n: string) => `Cara B! El disc és per a ${n}.`,
   lost: 'No era aquí. El disc torna a la caixa.',
-  named: (n: string) => `${n} sabia el títol i l’artista`,
+  named: 'Qui sabia títol i artista?',
   next: (n: string) => `Ara, ${n}`,
   finish: 'Mira qui ha guanyat',
   audioError: 'Aquesta cançó no sona.',
@@ -58,11 +59,11 @@ const ca = {
   ruleList: [
     'Escolta la cançó i posa la funda entre els teus discos, segons l’any que va sortir.',
     'Els altres poden cridar «Cara B!» i apostar 1 pua per un altre forat. Si l’encerten i tu no, es queden el disc.',
-    'Si dius el títol i l’artista abans de girar la funda, guanyes 1 pua. En pots tenir 5.',
+    'Si dius el títol i l’artista abans de girar la funda, guanyes 1 pua. Si no els saps, el primer rival que els digui quan ja has deixat la funda se l’emporta. En podeu tenir 5.',
     'Amb 1 pua saltes la cançó. Amb 3 compres un disc que es posa sol.',
   ],
-  themes: { temazos: 'Temazos', catala: 'En català', nadal: 'Nadal', verbena: 'Verbena', cine: 'Cine i sèries', guateque: 'Guateque', perreo: 'Perreo', tropical: 'Tropical', poplatino: 'Pop llatí', rock: 'Rock', discoteca: 'Discoteca', dibujos: 'Disney i dibuixos' } as Record<Theme, string>,
-  hints: { temazos: 'Dels 80 fins avui', catala: 'De la Nova Cançó a The Tyets', nadal: 'De Bing Crosby a Mariah', verbena: 'Per ballar i cridar', cine: 'Bandes sonores i sintonies', guateque: 'Els 60 i els 70', perreo: 'Reggaeton, de El General a Bad Bunny', tropical: 'Salsa, merengue, bachata i cúmbia', poplatino: 'De Luis Miguel a Shakira', rock: 'D’Elvis a Måneskin', discoteca: 'Disco, eurodance i house', dibujos: 'Pel·lícules i sintonies' } as Record<Theme, string>,
+  themes: { temazos: 'Temazos', catala: 'En català', nadal: 'Nadal', verbena: 'Verbena', cine: 'Cine i sèries', guateque: 'Guateque', perreo: 'Perreo', tropical: 'Tropical', poplatino: 'Pop llatí', rock: 'Rock', discoteca: 'Discoteca', dibujos: 'Disney i dibuixos', popespanol: 'Pop espanyol', rumba: 'Rumba i flamenquito', indie: 'Indie i rock espanyol' } as Record<Theme, string>,
+  hints: { temazos: 'Dels 80 fins avui', catala: 'De la Nova Cançó a The Tyets', nadal: 'De Bing Crosby a Mariah', verbena: 'Per ballar i cridar', cine: 'Bandes sonores i sintonies', guateque: 'Els 60 i els 70', perreo: 'Reggaeton, de El General a Bad Bunny', tropical: 'Salsa, merengue, bachata i cúmbia', poplatino: 'De Luis Miguel a Shakira', rock: 'D’Elvis a Måneskin', discoteca: 'Disco, eurodance i house', dibujos: 'Pel·lícules i sintonies', popespanol: 'De Raphael a Aitana', rumba: 'De Peret a C. Tangana', indie: 'De Triana a Arde Bogotá' } as Record<Theme, string>,
 }
 
 const es: typeof ca = {
@@ -94,12 +95,13 @@ const es: typeof ca = {
   picks: (n) => (n === 1 ? '1 púa' : `${n} púas`),
   contestTitle: '¿Alguien dice «¡Cara B!»?',
   contestHelp: 'Si crees que va en otro sitio, toca tu avatar y después el hueco. Cuesta 1 púa.',
+  contestName: (n) => `Si ${n} no ha dicho el título y el artista, quien los diga primero gana 1 púa.`,
   contestPick: (n) => `${n}, elige el hueco bueno.`,
   flip: 'Girar la funda',
   won: (n) => `¡Disco para ${n}!`,
   stolen: (n) => `¡Cara B! El disco es para ${n}.`,
   lost: 'No era aquí. El disco vuelve a la caja.',
-  named: (n) => `${n} sabía el título y el artista`,
+  named: '¿Quién sabía título y artista?',
   next: (n) => `Ahora, ${n}`,
   finish: 'Ver quién ha ganado',
   audioError: 'Esta canción no suena.',
@@ -121,11 +123,11 @@ const es: typeof ca = {
   ruleList: [
     'Escucha la canción y coloca la funda entre tus discos, según el año en que salió.',
     'Los demás pueden gritar «¡Cara B!» y apostar 1 púa por otro hueco. Si aciertan y tú no, se quedan el disco.',
-    'Si dices el título y el artista antes de girar la funda, ganas 1 púa. Puedes tener 5.',
+    'Si dices el título y el artista antes de girar la funda, ganas 1 púa. Si no los sabes, el primer rival que los diga cuando ya has dejado la funda se la lleva. Podéis tener 5.',
     'Con 1 púa saltas la canción. Con 3 compras un disco que se coloca solo.',
   ],
-  themes: { temazos: 'Temazos', catala: 'En català', nadal: 'Navidad', verbena: 'Verbena', cine: 'Cine y series', guateque: 'Guateque', perreo: 'Perreo', tropical: 'Tropical', poplatino: 'Pop latino', rock: 'Rock', discoteca: 'Discoteca', dibujos: 'Disney y dibujos' },
-  hints: { temazos: 'De los 80 hasta hoy', catala: 'De la Nova Cançó a The Tyets', nadal: 'De Bing Crosby a Mariah', verbena: 'Para bailar y gritar', cine: 'Bandas sonoras y sintonías', guateque: 'Los 60 y los 70', perreo: 'Reguetón, de El General a Bad Bunny', tropical: 'Salsa, merengue, bachata y cumbia', poplatino: 'De Luis Miguel a Shakira', rock: 'De Elvis a Måneskin', discoteca: 'Disco, eurodance y house', dibujos: 'Películas y sintonías' },
+  themes: { temazos: 'Temazos', catala: 'En català', nadal: 'Navidad', verbena: 'Verbena', cine: 'Cine y series', guateque: 'Guateque', perreo: 'Perreo', tropical: 'Tropical', poplatino: 'Pop latino', rock: 'Rock', discoteca: 'Discoteca', dibujos: 'Disney y dibujos', popespanol: 'Pop español', rumba: 'Rumba y flamenquito', indie: 'Indie y rock español' },
+  hints: { temazos: 'De los 80 hasta hoy', catala: 'De la Nova Cançó a The Tyets', nadal: 'De Bing Crosby a Mariah', verbena: 'Para bailar y gritar', cine: 'Bandas sonoras y sintonías', guateque: 'Los 60 y los 70', perreo: 'Reguetón, de El General a Bad Bunny', tropical: 'Salsa, merengue, bachata y cumbia', poplatino: 'De Luis Miguel a Shakira', rock: 'De Elvis a Måneskin', discoteca: 'Disco, eurodance y house', dibujos: 'Películas y sintonías', popespanol: 'De Raphael a Aitana', rumba: 'De Peret a C. Tangana', indie: 'De Triana a Arde Bogotá' },
 }
 
 export const TEXT = { ca, es }
