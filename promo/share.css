@@ -1,0 +1,12 @@
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+#root { position: absolute; inset: 0; overflow: hidden; background: var(--rosa); }
+#root::before { content: ''; position: absolute; inset: 0; background: var(--gra); opacity: 0.2; }
+h1 { position: absolute; left: 56px; top: 42px; color: #fff; font-size: 170px; line-height: 1; white-space: nowrap; text-shadow: 0 9px 0 var(--tomaquet); }
+.tagline { position: absolute; left: 62px; top: 246px; width: 560px; font: 700 46px/1.12 'Bricolage Grotesque Variable', sans-serif; }
+.deck { position: absolute; left: 692px; top: 14px; width: 480px; }
+.rack { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: var(--ampolla); border-top: 12px solid var(--mostassa); }
+.record-card { position: absolute; top: 26px; width: 172px; height: 220px; background: #fff; border-radius: 6px; overflow: hidden; }
+.record-card .cover { height: 104px; aspect-ratio: auto; }
+.record-card b { display: block; padding: 12px 0 0 12px; font: 400 53px/1 var(--display); }
+.space { position: absolute; top: 26px; height: 220px; border-radius: 8px; background: var(--ampolla-fosc); }
+.sleeve.blank { position: absolute; width: 196px; font-size: 40px; rotate: -7deg; box-shadow: 0 8px 0 var(--vora-clara), 0 22px 30px #2a124573; }

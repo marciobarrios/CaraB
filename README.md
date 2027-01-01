@@ -11,11 +11,19 @@ pnpm install
 pnpm dev        # also prints the local network address, to open it from the tablet
 ```
 
-It needs an internet connection: the 30-second clips come straight from iTunes. The game in progress is saved on the device.
+It needs an internet connection: the 30-second clips and the covers come straight from iTunes. The game in progress is saved on the device.
+
+## Tests
+
+```sh
+pnpm test
+```
+
+The tests run on [Bun](https://bun.sh) 1.5 or later, which has to be installed separately. Playing and building the game don't need it.
 
 ## Deployment
 
-It lives at https://carab.marciobarrios.com and is public. The GitHub repository is connected to Vercel, so merging a pull request into `main` deploys it to production. Preview deployments are turned off.
+It lives at https://carab.marciobarrios.com and is public. The GitHub repository is connected to Vercel, so merging a pull request into `main` deploys it to production. Each pull request also gets its own preview deployment, which needs a Vercel login to open.
 
 ## Changing songs
 
@@ -25,7 +33,7 @@ The list is in `data/songs.txt`, one song per line:
 theme|artist|title|year|iTunes id
 ```
 
-The id is optional and picks a specific recording (for example, if a remix comes up).
+The id is optional and picks a specific recording (for example, if a remix comes up). Songs marked as explicit always need it, because the iTunes search leaves them out.
 
 To correct a year or remove a song, edit the line and run `pnpm songs`. To add songs, look up their clips first:
 
@@ -42,8 +50,8 @@ The year is when the version you hear was first released. `node scripts/check-ye
 
 - `src/game.ts`: the rules, with no interface. The tests are in `src/game.test.ts`.
 - `src/Table.tsx`, `src/Setup.tsx`, `src/Over.tsx`: the three screens.
-- `src/art.tsx`: avatars (DiceBear, CC0) and generated covers.
+- `src/art.tsx`: avatars (DiceBear, CC0), record covers and the generated ones that stand in when a cover doesn't load.
 
 ## Private use
 
-Apple's terms only allow the clips to be used to promote its store. This project is for playing at home: don't publish it openly.
+Apple's terms only allow the clips and covers to be used to promote its store. This project is for playing at home: don't publish it openly.
