@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { type Action, type Game, MAX_PICKS, fits, newGame, play, ranking, shuffle } from './game'
+import { describe, expect, it } from 'bun:test'
+import { type Action, type Game, MAX_PICKS, fits, freshFirst, newGame, play, ranking, shuffle } from './game'
 
 // En els tests, l'identificador de cada cançó és el seu any.
 const yearOf = (id: number) => id
@@ -69,12 +69,23 @@ describe('pues', () => {
     expect(bought.players[0]).toMatchObject({ line: [1970, 1980], picks: 0 })
     expect(bought.current).toBe(2000)
   })
-  it('dir títol o artista en dona una, es pot desfer i respecta el màxim', () => {
-    const g = run(start([1980, 1990, 2000, 2010]), { type: 'place', slot: 1 }, { type: 'confirm' }, { type: 'reveal' }, { type: 'named' })
+  it('dir títol i artista en dona una, es pot desfer i respecta el màxim', () => {
+    const g = run(start([1980, 1990, 2000, 2010]), { type: 'place', slot: 1 }, { type: 'confirm' }, { type: 'reveal' }, { type: 'named', player: 0 })
     expect(g.players[0].picks).toBe(3)
-    expect(run(g, { type: 'named' }).players[0].picks).toBe(2)
-    const full = { ...g, named: false, players: g.players.map((p) => ({ ...p, picks: MAX_PICKS })) }
-    expect(run(full, { type: 'named' })).toBe(full)
+    expect(run(g, { type: 'named', player: 0 })).toMatchObject({ named: null, players: [{ picks: 2 }, { picks: 2 }] })
+    const full = { ...g, named: null, players: g.players.map((p) => ({ ...p, picks: MAX_PICKS })) }
+    expect(run(full, { type: 'named', player: 0 })).toBe(full)
+  })
+  it('a rival who names the song wins the pick, and only one player can have it', () => {
+    const g = run(start([1980, 1990, 2000, 2010]), { type: 'place', slot: 1 }, { type: 'confirm' }, { type: 'reveal' }, { type: 'named', player: 1 })
+    expect(g).toMatchObject({ named: 1, players: [{ picks: 2 }, { picks: 3 }] })
+    expect(run(g, { type: 'named', player: 0 })).toMatchObject({ named: 0, players: [{ picks: 3 }, { picks: 2 }] })
+    expect(run(g, { type: 'next' }).named).toBeNull()
+  })
+  it('rivals without picks still get their moment to name the song', () => {
+    const g = start([1980, 1990, 2000, 2010])
+    g.players[1].picks = 0
+    expect(run(g, { type: 'place', slot: 1 }, { type: 'confirm' }).phase).toBe('contest')
   })
 })
 
@@ -85,11 +96,33 @@ describe('final', () => {
     expect(ranking(g)[0].name).toBe('Marta')
   })
   it('s’acaba quan no queden cançons i desempata per pues', () => {
-    const g = run(start([1980, 1990, 2000]), { type: 'place', slot: 0 }, { type: 'confirm' }, { type: 'contest', player: 1, slot: 1 }, { type: 'withdraw', player: 1 }, { type: 'reveal' }, { type: 'named' }, { type: 'next' })
+    const g = run(start([1980, 1990, 2000]), { type: 'place', slot: 0 }, { type: 'confirm' }, { type: 'contest', player: 1, slot: 1 }, { type: 'withdraw', player: 1 }, { type: 'reveal' }, { type: 'named', player: 0 }, { type: 'next' })
     expect(g.phase).toBe('over')
     expect(ranking(g).map((p) => p.name)).toEqual(['Marta', 'Pau'])
   })
   it('barreja sense perdre cap cançó', () => {
     expect(shuffle([1, 2, 3, 4, 5]).sort()).toEqual([1, 2, 3, 4, 5])
+  })
+})
+
+describe('freshFirst', () => {
+  const ids = Array.from({ length: 60 }, (_, i) => i)
+  const one = () => 'rock'
+  it('does not repeat songs until the rest have been played', () => {
+    const first = freshFirst(ids, [], one).slice(0, 25)
+    const second = freshFirst(ids, [first], one).slice(0, 25)
+    expect(second.filter((id) => first.includes(id))).toEqual([])
+    // Only 10 are left unheard, so the third game goes on with the oldest ones.
+    const third = freshFirst(ids, [first, second], one)
+    expect(third.slice(0, 35).filter((id) => second.includes(id))).toEqual([])
+    expect([...third].sort((a, b) => a - b)).toEqual(ids)
+  })
+  it('a song heard again counts from its latest game', () => {
+    expect(freshFirst([1, 2, 3], [[1], [2], [1]], one)).toEqual([3, 2, 1])
+  })
+  it('keeps the theme mix of a plain shuffle even if one theme is all heard', () => {
+    const themeOf = (id: number) => (id < 30 ? 'rock' : 'cine')
+    const random = () => 0.5
+    expect(freshFirst(ids, [ids.slice(0, 30)], themeOf, random).map(themeOf)).toEqual(shuffle(ids, random).map(themeOf))
   })
 })

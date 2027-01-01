@@ -21,7 +21,7 @@ const lines = {
 }
 const match = (target: number): Game => ({
   players: CAST.slice(0, 3).map((c) => ({ name: c.name, look: c.look, line: lines[c.id].map(find), picks: c.picks })),
-  turn: 0, current: find('Gasolina'), deck: SONGS.slice(0, 40).map((s) => s.id), slot: null, rivals: [], phase: 'listen', winner: null, named: false, target,
+  turn: 0, current: find('Gasolina'), deck: SONGS.slice(0, 40).map((s) => s.id), slot: null, rivals: [], phase: 'listen', winner: null, named: null, target,
 })
 
 const query = new URLSearchParams(location.search)

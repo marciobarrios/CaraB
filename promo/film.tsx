@@ -220,7 +220,7 @@ function Film({ t }: { t: number }) {
     {/* 7. Picks */}
     {t < C.themes + 0.4 && <Wipe t={t} at={C.picks} bg="var(--mostassa)">
       <Words text="Las púas son la moneda" t={t} at={C.picks + 0.05} style={{ position: 'absolute', left: 40, right: 40, top: 200, textAlign: 'center', fontSize: 132 }} />
-      {([['+1', 'si dices el título o el artista'], ['−1', 'y saltas la canción'], ['−1', 'y gritas «¡Cara B!»'], ['−3', 'y compras un disco']] as const).map(([n, text], i) => {
+      {([['+1', 'si dices el título y el artista'], ['−1', 'y saltas la canción'], ['−1', 'y gritas «¡Cara B!»'], ['−3', 'y compras un disco']] as const).map(([n, text], i) => {
         const k = spring(t, C.picks + 0.6 + i * 0.6)
         return <div key={text} className="rule-row" style={{ top: 590 + i * 292, transform: `translateX(${(1 - k) * (i % 2 ? 1100 : -1100)}px) rotate(${(i % 2 ? 1 : -1) * 1.2}deg)` }}>
           <div className="n" style={{ color: i ? 'var(--tinta)' : 'var(--ampolla)' }}>{n}<span style={{ rotate: `${Math.sin(t * 6 + i) * 12}deg` }}><Pick /></span></div><div className="sub">{text}</div>
@@ -234,7 +234,7 @@ function Film({ t }: { t: number }) {
       <Words text="para todas las edades" t={t} at={C.themes + 0.35} style={{ position: 'absolute', left: 0, right: 0, top: 345, textAlign: 'center', color: '#fff', fontSize: 84 }} />
       {THEMES.map((id, i) => {
         const k = spring(t, C.themes + 0.45 + i * 0.075)
-        return <div key={id} className="tile" style={{ left: 66 + (i % 3) * 328, top: 520 + Math.floor(i / 3) * 336, transform: `scale(${k}) rotate(${(1 - k) * 60 + (i % 2 ? 2 : -2) * (1 + pulse(t))}deg)` }}><Cover seed={[11, 5, 27, 3, 40, 18, 36, 1, 30, 24, 43, 26][i]} />{TEXT.es.themes[id]}</div>
+        return <div key={id} className="tile" style={{ left: 66 + (i % 3) * 328, top: 520 + Math.floor(i / 3) * 270, transform: `scale(${k}) rotate(${(1 - k) * 60 + (i % 2 ? 2 : -2) * (1 + pulse(t))}deg)` }}><Cover seed={[11, 5, 27, 3, 40, 18, 36, 1, 30, 24, 43, 26, 8, 14, 21][i]} />{TEXT.es.themes[id]}</div>
       })}
     </Wipe>}
 
