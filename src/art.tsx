@@ -3,7 +3,8 @@ import jonna from '@dicebear/styles/jonna.json'
 import jonnaKids from '@dicebear/styles/jonna-kids.json'
 import lineFace from '@dicebear/styles/line-face.json'
 import thumbs from '@dicebear/styles/thumbs.json'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
+import { song } from './songs'
 
 const STYLES = [jonna, jonnaKids, thumbs, lineFace].map((d) => new Style(d as ConstructorParameters<typeof Style>[0]))
 
@@ -44,16 +45,19 @@ export const Label = () => (
   </svg>
 )
 
-/** Tonearm: the base is fixed; `reach` brings it to the record and `track` moves it along with the song. */
+/** Tonearm: the base is fixed; `reach` brings it to the record and `track` moves it along with the song.
+ * The box holds the whole swing plus its shadow: Safari clips a filtered SVG to its box, even with overflow visible. */
 export const Arm = ({ down, progress }: { down: boolean; progress: number }) => (
-  <svg className="arm" viewBox="0 0 60 200" aria-hidden="true">
-    <circle className="base" cx="30" cy="28" r="24" /><circle className="base-top" cx="30" cy="28" r="18" />
-    <g className="reach" style={{ rotate: `${down ? 17 : 0}deg` }}>
-      <g className="track" style={{ rotate: `${down ? progress * 15 : 0}deg` }}>
-        <rect className="weight" x="21" y="-4" width="18" height="17" rx="3" /><path className="weight-line" d="M21 2h18M21 7h18" />
-        <path className="tube" d="M30 12v134l-9 26" /><path className="tube-light" d="M29 12v134l-9 26" />
-        <circle className="pivot" cx="30" cy="28" r="9" /><circle className="pivot-top" cx="30" cy="28" r="3.5" />
-        <g transform="translate(21 170) rotate(19)"><path className="lift" d="M6 6h8" /><rect className="shell" x="-7" y="-5" width="14" height="28" rx="2.5" /><rect className="cartridge" x="-4.5" y="8" width="9" height="12" rx="1" /></g>
+  <svg className="arm" viewBox="0 0 160 220" aria-hidden="true">
+    <g transform="translate(90 10)">
+      <circle className="base" cx="30" cy="28" r="24" /><circle className="base-top" cx="30" cy="28" r="18" />
+      <g className="reach" style={{ rotate: `${down ? 17 : 0}deg` }}>
+        <g className="track" style={{ rotate: `${down ? progress * 15 : 0}deg` }}>
+          <rect className="weight" x="21" y="-4" width="18" height="17" rx="3" /><path className="weight-line" d="M21 2h18M21 7h18" />
+          <path className="tube" d="M30 12v134l-9 26" /><path className="tube-light" d="M29 12v134l-9 26" />
+          <circle className="pivot" cx="30" cy="28" r="9" /><circle className="pivot-top" cx="30" cy="28" r="3.5" />
+          <g transform="translate(21 170) rotate(19)"><path className="lift" d="M6 6h8" /><rect className="shell" x="-7" y="-5" width="14" height="28" rx="2.5" /><rect className="cartridge" x="-4.5" y="8" width="9" height="12" rx="1" /></g>
+        </g>
       </g>
     </g>
   </svg>
@@ -83,5 +87,16 @@ export function Cover({ seed }: { seed: number }) {
       <path d="M0 0h100v100H0z" fill={paper} />
       {MOTIFS[(n >>> 8) % MOTIFS.length](ink, paper)}
     </svg>
+  )
+}
+
+/** The record's real cover. The generated one stands in until it loads, or for good if it can't. */
+export function Artwork({ id }: { id: number }) {
+  const [ready, setReady] = useState(false)
+  return (
+    <>
+      {!ready && <Cover seed={id} />}
+      <img className="cover" src={song(id).cover} alt="" hidden={!ready} draggable={false} onLoad={() => setReady(true)} />
+    </>
   )
 }

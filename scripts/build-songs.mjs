@@ -22,7 +22,7 @@ for (const line of fs.readFileSync(at('data/songs.txt'), 'utf8').split('\n')) {
     })
     .sort((a, b) => a.score - b.score)[0]
   if (!hit || hit.score >= 100) { missing.push(`${theme}: ${artist} / ${title}${hit ? ` (només ${hit.r.title}, ${hit.r.album})` : ''}`); continue }
-  songs.push({ id: hit.r.id, theme, artist, title, year: Number(year), preview: hit.r.preview, url: hit.r.url })
+  songs.push({ id: hit.r.id, theme, artist, title, year: Number(year), preview: hit.r.preview, url: hit.r.url, cover: hit.r.cover })
 }
 fs.writeFileSync(at('src/songs.json'), `[\n${songs.map((s) => `  ${JSON.stringify(s)}`).join(',\n')}\n]\n`)
 console.log(`${songs.length} cançons`)

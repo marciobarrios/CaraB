@@ -11,13 +11,13 @@ const songs = fs.readFileSync(new URL('../data/songs.txt', import.meta.url), 'ut
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const get = async (url) => {
   for (let i = 0; i < 25; i++) {
-    try { const r = await fetch(url, { headers: { 'User-Agent': 'GenericMusicQuiz/0.1' }, signal: AbortSignal.timeout(15000) }); if (r.ok) return await r.json(); console.log(r.status, 'retry') } catch (e) { console.log(e.message) }
+    try { const r = await fetch(url, { headers: { 'User-Agent': 'GenericMusicQuiz/0.1' }, signal: AbortSignal.timeout(15000) }); const body = r.ok && await r.json(); if (body && !body.error) return body; console.log(body ? body.error.code : r.status, 'retry') } catch (e) { console.log(e.message) }
     await sleep(2500)
   }
   throw new Error('no response ' + url)
 }
 const base = (t) => t.replace(/[¿?!¡]/g, '')
-const itunesRows = ({ results }) => results.map((r) => ({ id: r.trackId, artist: r.artistName, title: r.trackName, album: r.collectionName, date: r.releaseDate, preview: r.previewUrl, url: r.trackViewUrl }))
+const itunesRows = ({ results }) => results.map((r) => ({ id: r.trackId, artist: r.artistName, title: r.trackName, album: r.collectionName, date: r.releaseDate, preview: r.previewUrl, url: r.trackViewUrl, cover: r.artworkUrl100?.replace('100x100bb', '600x600bb') ?? null }))
 const sources = {
   itunes: { wait: 3100, run: async (s) => itunesRows(await get('https://itunes.apple.com/search?' + new URLSearchParams({ term: `${s.artist} ${base(s.title)}`, country: 'es', media: 'music', entity: 'song', limit: 25 }))) },
   mb: { wait: 1100, run: async (s) => { const q = (x) => '"' + x.replace(/["\\]/g, '') + '"'
@@ -33,7 +33,9 @@ const sources = {
 }
 const { wait, run } = sources[mode]
 for (const s of songs) {
-  const found = cache[s.key]
+  // Entries saved before covers existed are looked up again.
+  const old = mode === 'itunes' && cache[s.key]?.some((r) => !('cover' in r))
+  const found = old ? undefined : cache[s.key]
   const lacks = mode === 'itunes' && s.forced && !found?.some((r) => r.id === s.forced)
   if (found && !lacks) continue
   cache[s.key] = [...(lacks ? itunesRows(await get(`https://itunes.apple.com/lookup?id=${s.forced}&country=es`)) : []), ...(found ?? (await run(s)))]

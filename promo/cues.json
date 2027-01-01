@@ -1,0 +1,11 @@
+{
+  "duration": 44.4,
+  "beat": 0.6,
+  "faces": [1.2, 1.8, 2.4, 3.3],
+  "title": 4.8,
+  "listen": 7.2, "play": 8.4,
+  "place": 12, "grab": 12.9, "drop": 14.4, "confirm": 16.2,
+  "doubt": 16.8, "shout": 18, "bet": 19.8, "caller": 20.4, "gap": 21,
+  "turn": 21.6, "flip": 22.5, "result": 22.8, "sticker": 24.3,
+  "picks": 26.4, "themes": 31.2, "win": 34.8, "end": 38.4
+}
