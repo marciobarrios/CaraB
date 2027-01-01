@@ -4,3 +4,5 @@ dist
 .vercel
 data/cache
 .env*
+__pycache__
+promo/*.mp4

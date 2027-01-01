@@ -3,7 +3,8 @@ import jonna from '@dicebear/styles/jonna.json'
 import jonnaKids from '@dicebear/styles/jonna-kids.json'
 import lineFace from '@dicebear/styles/line-face.json'
 import thumbs from '@dicebear/styles/thumbs.json'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
+import { song } from './songs'
 
 const STYLES = [jonna, jonnaKids, thumbs, lineFace].map((d) => new Style(d as ConstructorParameters<typeof Style>[0]))
 
@@ -86,5 +87,16 @@ export function Cover({ seed }: { seed: number }) {
       <path d="M0 0h100v100H0z" fill={paper} />
       {MOTIFS[(n >>> 8) % MOTIFS.length](ink, paper)}
     </svg>
+  )
+}
+
+/** The record's real cover. The generated one stands in until it loads, or for good if it can't. */
+export function Artwork({ id }: { id: number }) {
+  const [ready, setReady] = useState(false)
+  return (
+    <>
+      {!ready && <Cover seed={id} />}
+      <img className="cover" src={song(id).cover} alt="" hidden={!ready} draggable={false} onLoad={() => setReady(true)} />
+    </>
   )
 }

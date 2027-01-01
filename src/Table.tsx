@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { Arm, Avatar, Cover, Icon, Label, Pick } from './art'
+import { Arm, Artwork, Avatar, Icon, Label, Pick } from './art'
 import { type Action, BUY_COST, type Game, MAX_PICKS, challengers } from './game'
 import { holdPage } from './holdPage'
 import type { Text } from './i18n'
@@ -25,6 +25,9 @@ export function Table({ game, send, t, onLeave }: Props) {
   const [learned, setLearned] = useState<number[]>([])
   const learn = () => setLearned((l) => (l.includes(turn) ? l : [...l, turn]))
   useEffect(() => { if (slot !== null) learn() }, [slot])
+  // Who can win the pick first is explained only on each player's first turn: every turn was too repetitive.
+  const [told, setTold] = useState<number[]>([])
+  useEffect(() => { if (phase !== 'listen') setTold((l) => (l.includes(turn) ? l : [...l, turn])) }, [phase, turn])
   const available = challengers(game)
   const track = song(current)
 
@@ -32,6 +35,8 @@ export function Table({ game, send, t, onLeave }: Props) {
   useEffect(() => {
     if (/iPhone/.test(navigator.userAgent) && !document.documentElement.classList.contains('iphone-safari')) return holdPage(table.current!)
   }, [])
+  // Loaded ahead, out of sight, so the cover is there when the sleeve turns.
+  useEffect(() => { new Image().src = track.cover }, [track])
   useEffect(() => { if (phase === 'reveal') jingle(winner !== null) }, [phase, winner])
   useEffect(() => setRival(null), [phase, current])
   // En pantalles petites, porta a la vista el forat triat o el disc nou.
@@ -75,13 +80,23 @@ export function Table({ game, send, t, onLeave }: Props) {
           <div className="reveal" key={current}>
             <div className="flip">
               <div className="sleeve blank" aria-hidden="true"><span>B</span></div>
-              <div className="sleeve front"><Cover seed={current} /><strong className="year">{track.year}</strong></div>
+              <div className="sleeve front"><Artwork id={current} /><strong className="year">{track.year}</strong></div>
             </div>
             <div className="told" role="status">
               <h2>{track.title}</h2>
               <p className="artist">{track.artist}</p>
               <p className={winner === null ? 'verdict bad' : 'verdict'}>{winner === null ? t.lost : winner === turn ? t.won(me.name) : t.stolen(players[winner].name)}</p>
-              <label className="check"><input type="checkbox" checked={game.named} disabled={!game.named && me.picks >= MAX_PICKS} onChange={() => send({ type: 'named' })} /><span>{t.named(me.name)} (+1 <Pick />)</span></label>
+              <div className="namers" role="group" aria-label={t.named}>
+                <p>{t.named} (+1 <Pick />)</p>
+                {/* Whose turn it is comes first: the others only win the pick if they didn't know the song. */}
+                <div>
+                  {players.map((_, i) => (turn + i) % players.length).map((i) => (
+                    <button type="button" key={i} aria-label={players[i].name} aria-pressed={game.named === i} disabled={game.named !== i && players[i].picks >= MAX_PICKS} onClick={() => send({ type: 'named', player: i })}>
+                      <Avatar name={players[i].name} look={players[i].look} size={44} />
+                    </button>
+                  ))}
+                </div>
+              </div>
               <button type="button" className="key key-main" onClick={() => send({ type: 'next' })}>{ending ? t.finish : t.next(next.name)}</button>
               <p className="credit">{t.courtesy}. <a href={track.url} target="_blank" rel="noreferrer">{t.apple}</a></p>
             </div>
@@ -89,7 +104,7 @@ export function Table({ game, send, t, onLeave }: Props) {
         ) : phase === 'contest' ? (
           <div className="panel" key="contest">
             <h1>{t.contestTitle}</h1>
-            <p>{rival === null ? t.contestHelp : t.contestPick(players[rival].name)}</p>
+            <p>{rival === null ? <><span>{t.contestHelp} </span><span>{t.contestName(me.name)}</span></> : t.contestPick(players[rival].name)}</p>
             <div className="callers">
               {players.map((p, i) => i !== turn && (
                 <button type="button" key={i} aria-pressed={rival === i || rivals.some((r) => r.player === i)} disabled={!available.includes(i) && !rivals.some((r) => r.player === i)}
@@ -103,7 +118,7 @@ export function Table({ game, send, t, onLeave }: Props) {
         ) : (
           <div className="panel" key={current}>
             <h1>{t.turn(me.name)}</h1>
-            <p>{audio.failed ? t.audioError : slot === null ? t.listen : t.placed}</p>
+            <p>{audio.failed ? t.audioError : <><span>{slot === null ? t.listen : t.placed} </span>{players.length > 1 && !told.includes(turn) && <span>{t.nameFirst(me.name)}</span>}</>}</p>
             <div className="hand">
               <div className={`sleeve blank loose${drag ? ' lifted' : ''}${slot !== null ? ' gone' : learned.includes(turn) ? '' : ' hint'}`} role="img" aria-label={t.sleeve} {...handlers} onPointerDownCapture={learn}><span>B</span></div>
               <div className="moves">
@@ -132,7 +147,7 @@ export function Table({ game, send, t, onLeave }: Props) {
             {id !== null && (
               <li className={phase === 'reveal' && id === current ? 'disc fresh' : 'disc'} data-focus={(phase === 'reveal' && id === current) || undefined}>
                 <button type="button" aria-haspopup="dialog" onClick={() => { setSeen(id); openSheet(album.current) }}>
-                  <Cover seed={id} /><strong className="year">{song(id).year}</strong><span className="name">{song(id).title}</span><span className="by">{song(id).artist}</span>
+                  <Artwork id={id} /><strong className="year">{song(id).year}</strong><span className="name">{song(id).title}</span><span className="by">{song(id).artist}</span>
                 </button>
               </li>
             )}
@@ -154,7 +169,7 @@ export function Table({ game, send, t, onLeave }: Props) {
       {/* On phones the shelf has no room for long titles and artists. A tap anywhere closes it. */}
       <dialog ref={album} className="sheet album" tabIndex={-1} aria-label={seen === null ? undefined : song(seen).title} onClick={() => album.current?.close()}>
         {seen !== null && <>
-          <div className="sleeve front"><Cover seed={seen} /><strong className="year">{song(seen).year}</strong></div>
+          <div className="sleeve front"><Artwork key={seen} id={seen} /><strong className="year">{song(seen).year}</strong></div>
           <div>
             <h2>{song(seen).title}</h2>
             <p className="artist">{song(seen).artist}</p>

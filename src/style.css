@@ -182,6 +182,8 @@ svg { display: block; }
 .panel, .told { display: grid; justify-items: start; gap: 0.9rem; width: 100%; max-width: 32rem; }
 .panel h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); overflow-wrap: anywhere; }
 .panel > p { font-size: 1.15rem; max-width: 26rem; }
+.panel > p span { display: block; }
+.panel > p span + span { margin-top: 0.4rem; }
 .hand { display: flex; align-items: center; gap: 1.75rem; margin-top: 0.5rem; }
 .moves { display: grid; gap: 0.9rem; justify-items: stretch; }
 .moves .key:not(.key-main) { justify-content: space-between; min-height: 2.9rem; }
@@ -218,21 +220,20 @@ svg { display: block; }
 .flip .front { animation: turn-in 0.6s var(--in-out) both; }
 @keyframes turn-out { to { transform: rotateY(180deg); } }
 @keyframes turn-in { from { transform: rotateY(-180deg); } }
-.cover { width: 100%; height: auto; aspect-ratio: 1; }
+.cover { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .front .year { position: absolute; left: 0; bottom: 0; background: #fff; padding: 0.25rem 0.7rem 0.2rem 0.55rem; font: 400 clamp(2rem, 4.4vw, 3.3rem)/1 var(--display); }
 .told { gap: 0.55rem; }
 .told h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); overflow-wrap: anywhere; }
 .artist { font-size: 1.15rem; font-weight: 700; }
 .verdict { font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 1rem; background: var(--ampolla); color: #fff; }
 .verdict.bad { background: var(--tinta); }
-.check { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; cursor: pointer; }
-.check input { width: 1.6rem; height: 1.6rem; flex: none; margin: 0; appearance: none; display: grid; place-items: center; border-radius: 0.4rem; background: #fff; box-shadow: inset 0 0 0 2px var(--tinta); cursor: inherit; }
-.check input::before { content: ''; width: 1rem; height: 1rem; background: #fff; clip-path: polygon(38% 82%, 6% 50%, 20% 36%, 38% 54%, 80% 12%, 94% 26%); opacity: 0; scale: 0.6; transition: scale 0.18s var(--press), opacity 0.1s; }
-.check input:checked { background: var(--uva); }
-.check input:checked::before { opacity: 1; scale: 1; }
-.check:has(:disabled) { cursor: default; }
-.check input:disabled { opacity: 0.45; }
-.check .pick { display: inline; vertical-align: -0.15em; }
+.namers { display: grid; gap: 0.3rem; width: 100%; }
+.namers div { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; }
+.namers button { display: grid; place-items: center; width: 2.75rem; max-width: 100%; min-width: 0; min-height: 2.75rem; }
+.namers .avatar { width: 100%; height: auto; transition: translate 0.2s var(--press); }
+.namers [aria-pressed='true'] .avatar { translate: 0 -0.15rem; box-shadow: 0 0 0 4px var(--uva); }
+.namers button:disabled { opacity: 0.4; }
+.namers .pick { display: inline; vertical-align: -0.15em; }
 .credit { font-size: 0.85rem; margin-top: 0.4rem; }
 .credit a { color: inherit; }
 
@@ -353,6 +354,7 @@ svg { display: block; }
   .disc { min-height: 8.75rem; }
   .disc .cover { height: 3.25rem; }
   .callers { gap: 0.6rem; font-size: 0.9rem; }
+  .namers div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 2.75rem); gap: 0.5rem; }
   .callers .avatar { width: min(100%, 3.25rem); }
   .panel > p { line-height: 1.3; }
   .phase-contest .panel h1 { font-size: min(1.9rem, 6.4vw); }
@@ -397,6 +399,13 @@ svg { display: block; }
   .disc .cover { display: none; }
   .scores .avatar { width: 34px; height: 34px; }
   .loose { width: 5.75rem; }
+  .stage { gap: 0.8rem; padding-block: 0.4rem; }
+  .panel { gap: 0.35rem; }
+  .panel h1 { font-size: 1.4rem; }
+  .panel > p { font-size: 0.85rem; line-height: 1.2; }
+  .panel > p span + span { margin-top: 0.2rem; }
+  .callers { margin: 0; gap: 0.4rem; font-size: 0.8rem; }
+  .callers button { gap: 0.1rem; }
 }
 /* Safari on iPhone already leaves a green gap between the page and its toolbar, so the shelf only adds room for
  * the 4px ring of a new record, above the strip at the very bottom. */
@@ -433,7 +442,12 @@ svg { display: block; }
   .phase-reveal .stage { grid-template-columns: 24% minmax(0, 1fr); }
   .phase-reveal .reveal { gap: 1.25rem; }
   .phase-reveal .flip { width: 7.5rem; }
-  .verdict, .check { font-size: 0.95rem; line-height: 1.2; }
+  .verdict, .namers { font-size: 0.95rem; line-height: 1.2; }
+  .namers { gap: 0.1rem; }
+  .namers div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 2.75rem); gap: 0.6rem; }
+  .namers button { min-height: 2.4rem; }
+  .panel > p span { display: inline; }
+  .namers .avatar { width: min(100%, 2.25rem); }
   .told { gap: 0.15rem 1rem; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
   .told > :not(.key, .credit) { grid-column: 1 / -1; }
   .told h2 { font-size: 1.2rem; }
@@ -451,7 +465,6 @@ svg { display: block; }
   .stage { padding-block: 0.2rem; }
   .told h2 { font-size: 1.1rem; }
   .artist { font-size: 0.95rem; line-height: 1.2; }
-  .check { min-height: 2.25rem; }
   .callers { font-size: 0.8rem; }
   .stage .key:not(.key-play) { min-height: 2.25rem; }
 }
